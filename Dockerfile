@@ -34,25 +34,26 @@ COPY . .
 COPY --from=frontend /app/public/build /var/www/html/public/build
 
 # Environment flags for richarvey/nginx-php-fpm image
-ENV SKIP_COMPOSER 1
-ENV WEBROOT /var/www/html/public
-ENV PHP_ERRORS_STDERR 1
-ENV RUN_SCRIPTS 1
-ENV REAL_IP_HEADER 1
-ENV PHP_CATCHALL 1
+ENV SKIP_COMPOSER=1
+ENV WEBROOT=/var/www/html/public
+ENV PHP_ERRORS_STDERR=1
+ENV RUN_SCRIPTS=1
+ENV REAL_IP_HEADER=1
+ENV PHP_CATCHALL=1
 
 # Laravel Production Defaults
-ENV APP_ENV production
-ENV APP_DEBUG false
-ENV LOG_CHANNEL stderr
-ENV COMPOSER_ALLOW_SUPERUSER 1
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+ENV LOG_CHANNEL=stderr
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 # Install PHP dependencies for production
 RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
-# Set correct permissions and ensure deployment script is executable
+# Set correct permissions and ensure deployment/entrypoint scripts have LF endings and are executable
 RUN chown -R nginx:nginx /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
-    && chmod +x /var/www/html/scripts/00-laravel-deploy.sh
+    && sed -i 's/\r$//' /var/www/html/scripts/*.sh \
+    && chmod +x /var/www/html/scripts/00-laravel-deploy.sh /var/www/html/scripts/entrypoint.sh
 
-CMD ["/start.sh"]
+CMD ["/var/www/html/scripts/entrypoint.sh"]

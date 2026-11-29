@@ -117,7 +117,7 @@
 - **Image Processing:** Intervention Image (`intervention/image-laravel`)
 - **Alerts & Dialogs:** SweetAlert2
 - **Testing Framework:** [Pest PHP 3](https://pestphp.com/)
-- **Database Engine:** MySQL 8.0+
+- **Database Engine:** MySQL 8.0+ / PostgreSQL (Render Postgres & NeonDB supported) / SQLite
 
 ---
 
@@ -145,8 +145,8 @@ Executing the database seeder (`php artisan migrate:fresh --seed`) populates the
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/your-username/Smart-Healthcare.git
-   cd "Smart Healthcare"
+   git clone https://github.com/JrUchsas/Smart-Healthcare.git
+   cd Smart-Healthcare
    ```
 
 2. **Install PHP Dependencies:**
@@ -193,6 +193,35 @@ Executing the database seeder (`php artisan migrate:fresh --seed`) populates the
    ```
 
    Visit the application at: **`http://127.0.0.1:8000`**
+
+---
+
+## ☁️ Deploying to Render (Docker + PostgreSQL / NeonDB)
+
+This repository is pre-configured for Render using [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile), [`conf/nginx/nginx-site.conf`](conf/nginx/nginx-site.conf), [`scripts/entrypoint.sh`](scripts/entrypoint.sh), and [`scripts/00-laravel-deploy.sh`](scripts/00-laravel-deploy.sh).
+
+### Option A: Deploy with Render Blueprint (Recommended)
+1. Push your latest commits to GitHub (`main` branch).
+2. Open [Render Blueprints](https://dashboard.render.com/blueprints) (or **Blueprints** in the Render sidebar → **New Blueprint Instance**).
+3. Connect **`JrUchsas/Smart-Healthcare`** (`main` branch) and click **Deploy Blueprint**.
+4. Render provisions `smart-healthcare-web` (Docker) and `smart-healthcare-db` (PostgreSQL), compiles Vite & Composer assets, runs migrations, seeds initial roles/accounts once, and verifies health via `/up`.
+5. Log in using the default seeded credentials above and **change both passwords immediately**.
+
+### Option B: Manual Setup (Without Blueprint)
+1. Create a **PostgreSQL** instance on Render (or an external Postgres DB like **NeonDB**) and copy its connection string.
+2. Generate an application key locally:
+   ```bash
+   php artisan key:generate --show
+   ```
+3. Create a **Web Service** on Render connected to this repo with **Runtime: Docker** and **Health Check Path: `/up`**.
+4. Add the environment variables from [`render.yaml`](render.yaml) (`PORT=10000`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `DB_CONNECTION=pgsql`, `DATABASE_URL`, `DB_URL`, `DB_SSLMODE`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`, `SEED_ON_DEPLOY=true`).
+
+### Using NeonDB (External Serverless PostgreSQL)
+Render's free PostgreSQL expires after its free trial period, so you can use **NeonDB** instead:
+1. Create a free database on [Neon](https://neon.tech/) and copy the **Direct** connection string (`postgresql://...?sslmode=require`).
+2. In [`render.yaml`](render.yaml), replace `fromDatabase` on `DATABASE_URL` and `DB_URL` with `sync: false`, set `DB_SSLMODE` to `require`, and remove the `databases:` block at the bottom (or set `DATABASE_URL`, `DB_URL`, and `DB_SSLMODE=require` directly in the Render service's **Environment** tab).
+
+> **Render Free-Tier Notes:** Free web services sleep after 15 minutes of inactivity, and local container storage (`storage/app/public`) is ephemeral across redeploys unless backed by a Render Persistent Disk or S3-compatible object storage.
 
 ---
 

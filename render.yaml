@@ -4,20 +4,26 @@ services:
     runtime: docker
     plan: free
     region: oregon
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /up
     envVars:
+      - key: PORT
+        value: "10000"
       - key: APP_NAME
         value: "Smart Healthcare"
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
         value: "false"
-      - key: APP_URL
-        sync: false
       - key: APP_KEY
         generateValue: true
       - key: DB_CONNECTION
         value: pgsql
+      # Using Render's managed PostgreSQL below.
+      # To use an external PostgreSQL provider (such as NeonDB) instead:
+      # 1. Replace `fromDatabase` on DATABASE_URL and DB_URL with `sync: false`
+      # 2. Change DB_SSLMODE below to `require`
+      # 3. Remove the `databases:` block at the bottom of this file
       - key: DATABASE_URL
         fromDatabase:
           name: smart-healthcare-db
@@ -26,12 +32,14 @@ services:
         fromDatabase:
           name: smart-healthcare-db
           property: connectionString
+      - key: DB_SSLMODE
+        value: prefer
       - key: SESSION_DRIVER
         value: database
       - key: CACHE_STORE
         value: database
       - key: QUEUE_CONNECTION
-        value: database
+        value: sync
       - key: LOG_CHANNEL
         value: stderr
       - key: SEED_ON_DEPLOY
