@@ -15,9 +15,14 @@ test('reset password link can be requested', function () {
 
     $user = User::factory()->create();
 
-    $this->post('/forgot-password', ['email' => $user->email]);
+    $response = $this->from('/forgot-password')->followingRedirects()->post('/forgot-password', ['email' => $user->email]);
 
     Notification::assertSentTo($user, ResetPassword::class);
+
+    $response->assertStatus(200);
+    $response->assertSee(__('passwords.sent'));
+    $response->assertSee('Back to Login');
+    $response->assertDontSee('name="email"', false);
 });
 
 test('reset password screen can be rendered', function () {
