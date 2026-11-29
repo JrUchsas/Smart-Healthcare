@@ -3,6 +3,8 @@ import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: 'class',
+
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
@@ -17,9 +19,9 @@ export default {
             },
             colors: {
                 clinical: {
-                    bg: '#f7f6f3',
+                    bg: '#f6f5f1',
                     surface: '#ffffff',
-                    raised: '#f0eee9',
+                    raised: '#eeece6',
                     ink: '#18181b',
                     secondary: '#52525b',
                     muted: '#71717a',

@@ -8,7 +8,10 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Upcoming appointments</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Upcoming appointments</span>
+                    <span class="sh-stat-icon"><i class="bi bi-calendar2-check"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['upcoming_appointments_count'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Pending and confirmed</div>
             </div>
@@ -16,7 +19,10 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Completed visits</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Completed visits</span>
+                    <span class="sh-stat-icon"><i class="bi bi-patch-check"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['completed_appointments_count'] ?? 0 }}</div>
                 <div class="sh-stat-meta">With issued prescriptions</div>
             </div>
@@ -24,7 +30,10 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Doctors visited</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Doctors visited</span>
+                    <span class="sh-stat-icon"><i class="bi bi-person-badge"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['total_doctors_visited'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Specialists consulted</div>
             </div>
@@ -32,8 +41,11 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total spent</div>
-                <div class="sh-stat-value mt-2" style="color: var(--sh-accent);">৳{{ number_format($stats['total_spent'] ?? 0, 2) }}</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total spent</span>
+                    <span class="sh-stat-icon"><i class="bi bi-credit-card"></i></span>
+                </div>
+                <div class="sh-stat-value mt-2" style="color: var(--sh-accent-text);">৳{{ number_format($stats['total_spent'] ?? 0, 2) }}</div>
                 <div class="sh-stat-meta">Paid consultation fees</div>
             </div>
         </div>

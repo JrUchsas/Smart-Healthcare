@@ -8,7 +8,10 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total doctors</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total doctors</span>
+                    <span class="sh-stat-icon"><i class="bi bi-person-badge"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['total_doctors'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Registered practitioners</div>
             </div>
@@ -17,10 +20,13 @@
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="card stat-card p-4 h-100">
                 <div class="d-flex align-items-center justify-content-between">
-                    <span class="sh-stat-label">Pending approvals</span>
-                    @if(($stats['pending_approvals'] ?? 0) > 0)
-                        <span class="sh-status-dot sh-status-dot-warning" title="Needs review"></span>
-                    @endif
+                    <span class="sh-stat-label d-inline-flex align-items-center gap-2">
+                        <span>Pending approvals</span>
+                        @if(($stats['pending_approvals'] ?? 0) > 0)
+                            <span class="sh-status-dot sh-status-dot-warning" title="Needs review"></span>
+                        @endif
+                    </span>
+                    <span class="sh-stat-icon"><i class="bi bi-hourglass-split"></i></span>
                 </div>
                 <div class="sh-stat-value mt-2">{{ $stats['pending_approvals'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Awaiting verification</div>
@@ -29,7 +35,10 @@
 
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total patients</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total patients</span>
+                    <span class="sh-stat-icon"><i class="bi bi-people"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['total_patients'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Active patient accounts</div>
             </div>
@@ -40,9 +49,9 @@
                 <div class="card stat-card p-4 h-100">
                     <div class="d-flex align-items-center justify-content-between">
                         <span class="sh-stat-label">Total revenue</span>
-                        <i class="bi bi-arrow-up-right text-muted" style="font-size: 0.875rem;"></i>
+                        <span class="sh-stat-icon"><i class="bi bi-arrow-up-right"></i></span>
                     </div>
-                    <div class="sh-stat-value mt-2" style="color: var(--sh-accent);">৳{{ number_format($stats['total_revenue'] ?? 0, 2) }}</div>
+                    <div class="sh-stat-value mt-2" style="color: var(--sh-accent-text);">৳{{ number_format($stats['total_revenue'] ?? 0, 2) }}</div>
                     <div class="sh-stat-meta">View financial ledger</div>
                 </div>
             </a>

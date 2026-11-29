@@ -42,7 +42,7 @@
                                 $dotClass = 'sh-status-dot sh-status-dot-warning';
                             }
                         @endphp
-                        <div class="list-group-item p-4" style="border-color: var(--sh-border); {{ $item->is_read ? 'background-color: #ffffff;' : 'background-color: #faf9f6; box-shadow: inset 3px 0 0 var(--sh-accent);' }}">
+                        <div class="list-group-item p-4" style="border-color: var(--sh-border); color: var(--sh-text); {{ $item->is_read ? 'background-color: var(--sh-surface);' : 'background-color: var(--sh-raised); box-shadow: inset 3px 0 0 var(--sh-accent);' }}">
                             <div class="d-flex align-items-start justify-content-between gap-3">
                                 <div class="d-flex align-items-start gap-3">
                                     <span class="{{ $dotClass }} mt-2 flex-shrink-0"></span>

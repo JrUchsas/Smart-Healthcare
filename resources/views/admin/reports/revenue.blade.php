@@ -10,15 +10,21 @@
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-lg-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total gross revenue</div>
-                <div class="sh-stat-value mt-2" style="color: var(--sh-accent);">৳{{ number_format($stats['total_revenue'], 2) }}</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total gross revenue</span>
+                    <span class="sh-stat-icon"><i class="bi bi-cash-stack"></i></span>
+                </div>
+                <div class="sh-stat-value mt-2" style="color: var(--sh-accent-text);">৳{{ number_format($stats['total_revenue'], 2) }}</div>
                 <div class="sh-stat-meta">All-time collected fees</div>
             </div>
         </div>
 
         <div class="col-sm-6 col-lg-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Monthly revenue ({{ \Carbon\Carbon::parse($month.'-01')->format('M Y') }})</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Monthly revenue ({{ \Carbon\Carbon::parse($month.'-01')->format('M Y') }})</span>
+                    <span class="sh-stat-icon"><i class="bi bi-calendar-check"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">৳{{ number_format($stats['monthly_revenue'], 2) }}</div>
                 <div class="sh-stat-meta">Selected reporting period</div>
             </div>
@@ -26,7 +32,10 @@
 
         <div class="col-sm-6 col-lg-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Today's revenue</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Today's revenue</span>
+                    <span class="sh-stat-icon"><i class="bi bi-clock-history"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">৳{{ number_format($stats['today_revenue'], 2) }}</div>
                 <div class="sh-stat-meta">Settled today</div>
             </div>
@@ -34,7 +43,10 @@
 
         <div class="col-sm-6 col-lg-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total paid invoices</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total paid invoices</span>
+                    <span class="sh-stat-icon"><i class="bi bi-receipt"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['paid_invoices_count'] }}</div>
                 <div class="sh-stat-meta">Verified payment receipts</div>
             </div>
@@ -73,6 +85,9 @@
     </div>
 
     {{-- Department Revenue Breakdown --}}
+    @php
+        $maxDeptRevenue = max((float) ($departments->max('total_revenue') ?? 0), 1);
+    @endphp
     <div class="card mb-4">
         <div class="card-header">
             <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
@@ -94,12 +109,22 @@
                     </thead>
                     <tbody>
                         @forelse($departments as $dept)
+                            @php
+                                $sharePct = min(100, round(((float) $dept->total_revenue / $maxDeptRevenue) * 100));
+                            @endphp
                             <tr>
                                 <td class="ps-4 fw-medium">{{ $dept->name }}</td>
                                 <td><span class="badge bg-light sh-figure">{{ $dept->doctors_count }} Doctors</span></td>
                                 <td><span class="badge bg-primary-subtle sh-figure">{{ $dept->paid_appointments_count }} Consultations</span></td>
                                 <td class="fw-medium sh-figure">৳{{ number_format($dept->monthly_revenue, 2) }}</td>
-                                <td class="text-end pe-4 fw-semibold sh-figure" style="color: var(--sh-positive);">৳{{ number_format($dept->total_revenue, 2) }}</td>
+                                <td class="text-end pe-4">
+                                    <div class="d-inline-flex flex-column align-items-end gap-1" style="min-width: 120px;">
+                                        <span class="fw-semibold sh-figure" style="color: var(--sh-positive);">৳{{ number_format($dept->total_revenue, 2) }}</span>
+                                        <div class="sh-share-track" aria-hidden="true">
+                                            <div class="sh-share-fill" style="width: {{ $sharePct }}%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
                             </tr>
                         @empty
                             <tr>
@@ -144,7 +169,7 @@
                             @foreach($invoices as $inv)
                                 <tr>
                                     <td class="ps-4">
-                                        <a href="{{ route('patient.invoices.show', $inv) }}" class="sh-mono fw-medium text-decoration-none" style="color: var(--sh-accent); font-size: 0.8125rem;">
+                                        <a href="{{ route('patient.invoices.show', $inv) }}" class="sh-mono fw-medium text-decoration-none" style="color: var(--sh-accent-text); font-size: 0.8125rem;">
                                             {{ $inv->invoice_number }}
                                         </a>
                                     </td>

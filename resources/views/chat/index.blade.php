@@ -9,14 +9,14 @@
         <div class="row g-0 h-100">
 
             {{-- LEFT PANEL: ROOMS LIST --}}
-            <div class="col-md-4 col-lg-3 border-end d-flex flex-column h-100" style="background-color: #faf9f6; border-color: var(--sh-border) !important;">
-                <div class="p-3 bg-white border-bottom" style="border-color: var(--sh-border) !important;">
+            <div class="col-md-4 col-lg-3 border-end d-flex flex-column h-100" style="background-color: var(--sh-bg); border-color: var(--sh-border) !important;">
+                <div class="p-3 border-bottom" style="background-color: var(--sh-surface); border-color: var(--sh-border) !important;">
                     <h6 class="fw-semibold mb-2 d-flex align-items-center gap-2">
                         <i class="bi bi-chat-dots text-muted"></i>
                         <span>Active Conversations</span>
                     </h6>
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <span class="input-group-text border-end-0" style="background-color: var(--sh-surface);"><i class="bi bi-search text-muted"></i></span>
                         <input type="text" id="chat-search-input" class="form-control border-start-0 ps-0" placeholder="Search conversations">
                     </div>
                 </div>
@@ -271,7 +271,7 @@
 
                 const bubbleStyle = isMe
                     ? 'max-width: 70%; background-color: var(--sh-accent); color: #ffffff; border-radius: 12px;'
-                    : 'max-width: 70%; background-color: #ffffff; color: var(--sh-text); border: 1px solid var(--sh-border); border-radius: 12px;';
+                    : 'max-width: 70%; background-color: var(--sh-surface); color: var(--sh-text); border: 1px solid var(--sh-border); border-radius: 12px;';
 
                 const html = `
                     <div class="d-flex ${wrapperClass} mb-3" id="msg-${msg.id}">

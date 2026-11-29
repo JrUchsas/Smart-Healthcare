@@ -18,7 +18,10 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Today's appointments</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Today's appointments</span>
+                    <span class="sh-stat-icon"><i class="bi bi-calendar-event"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['today_appointments_count'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Scheduled consultations</div>
             </div>
@@ -26,7 +29,10 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Completed today</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Completed today</span>
+                    <span class="sh-stat-icon"><i class="bi bi-check2-circle"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['completed_appointments_count'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Prescriptions issued</div>
             </div>
@@ -34,7 +40,10 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Total patients</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Total patients</span>
+                    <span class="sh-stat-icon"><i class="bi bi-people"></i></span>
+                </div>
                 <div class="sh-stat-value mt-2">{{ $stats['total_patients_treated'] ?? 0 }}</div>
                 <div class="sh-stat-meta">Patients treated</div>
             </div>
@@ -42,8 +51,11 @@
 
         <div class="col-12 col-sm-6 col-md-3">
             <div class="card stat-card p-4 h-100">
-                <div class="sh-stat-label">Monthly earnings</div>
-                <div class="sh-stat-value mt-2" style="color: var(--sh-accent);">৳{{ number_format($stats['monthly_earnings'] ?? 0, 2) }}</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Monthly earnings</span>
+                    <span class="sh-stat-icon"><i class="bi bi-wallet2"></i></span>
+                </div>
+                <div class="sh-stat-value mt-2" style="color: var(--sh-accent-text);">৳{{ number_format($stats['monthly_earnings'] ?? 0, 2) }}</div>
                 <div class="sh-stat-meta">Paid consultations</div>
             </div>
         </div>
@@ -151,7 +163,7 @@
                     @else
                         <div class="list-group list-group-flush mb-3">
                             @foreach($upcomingSchedules as $sched)
-                                <div class="list-group-item px-0 py-2.5 d-flex align-items-center justify-content-between" style="border-color: var(--sh-border);">
+                                <div class="list-group-item px-0 py-2.5 d-flex align-items-center justify-content-between bg-transparent" style="border-color: var(--sh-border);">
                                     <div>
                                         <div class="fw-medium sh-figure">
                                             {{ $sched->schedule_date?->format('d M Y') }}

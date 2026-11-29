@@ -7,6 +7,20 @@
 
     <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Smart Healthcare') }}</title>
 
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sh-theme');
+                if (t !== 'light' && t !== 'dark') {
+                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.classList.toggle('dark', t === 'dark');
+                document.documentElement.setAttribute('data-theme', t);
+                document.documentElement.setAttribute('data-bs-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +69,7 @@
         <main class="sh-main">
             <div class="sh-main-inner">
                 <!-- Mobile Navigation Bar -->
-                <div class="d-flex d-md-none align-items-center justify-content-between mb-3 px-3 py-2 bg-white border rounded-3">
+                <div class="d-flex d-md-none align-items-center justify-content-between mb-3 px-3 py-2 border rounded-3" style="background-color: var(--sh-surface); border-color: var(--sh-border) !important;">
                     <a href="{{ url('/dashboard') }}" class="sh-sidebar-brand">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <rect width="24" height="24" rx="6" fill="#0f766e" />
@@ -63,10 +77,16 @@
                         </svg>
                         <span>Smart Healthcare</span>
                     </a>
-                    <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" id="toggleSidebarBtn" type="button">
-                        <i class="bi bi-list"></i>
-                        <span>Menu</span>
-                    </button>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="sh-theme-btn" style="width: 34px; height: 34px; padding: 0;" data-theme-toggle aria-label="Toggle theme">
+                            <i class="bi bi-sun" data-theme-icon="sun" style="display: none;"></i>
+                            <i class="bi bi-moon" data-theme-icon="moon"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" id="toggleSidebarBtn" type="button">
+                            <i class="bi bi-list"></i>
+                            <span>Menu</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Top Header Navbar -->
@@ -79,6 +99,12 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <button type="button" class="sh-theme-btn d-none d-md-inline-flex" data-theme-toggle aria-label="Toggle theme">
+                            <i class="bi bi-sun" data-theme-icon="sun" style="display: none;"></i>
+                            <i class="bi bi-moon" data-theme-icon="moon"></i>
+                            <span data-theme-label>Dark</span>
+                        </button>
+
                         @if(!auth()->user()->hasRole('Admin') && auth()->user()->user_type !== 'admin')
                             @php
                                 $unreadNotificationsCount = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
@@ -162,17 +188,16 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="{{ asset('js/theme-toggle.js') }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Flatpickr Initialization
             flatpickr('input[type="date"]', {
                 dateFormat: 'Y-m-d',
                 allowInput: true,
                 disableMobile: false,
             });
 
-            // Mobile Sidebar Toggle Logic
             const sidebar = document.getElementById('sidebarMenu');
             const overlay = document.getElementById('mobileOverlay');
             const toggleBtn = document.getElementById('toggleSidebarBtn');

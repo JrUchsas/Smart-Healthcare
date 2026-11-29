@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-lg font-medium text-zinc-900 dark:text-zinc-100">
             {{ __('Profile Information & Contact Details') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             {{ __("Update your personal account details, phone number, address, and medical profile information.") }}
         </p>
     </header>
@@ -64,7 +64,7 @@
         {{-- Physical / Clinic Address --}}
         <div>
             <x-input-label for="address" :value="__('Physical / Clinic Address')" />
-            <textarea id="address" name="address" rows="2" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20" placeholder="Street address, city, state, zip code">{{ old('address', $patient?->address ?? $doctor?->address ?? '') }}</textarea>
+            <textarea id="address" name="address" rows="2" class="mt-1 block w-full rounded-lg border-zinc-900/15 dark:border-white/15 bg-white dark:bg-[#111214] text-sm text-zinc-900 dark:text-zinc-100 shadow-xs focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-[#0f766e]/20" placeholder="Street address, city, state, zip code">{{ old('address', $patient?->address ?? $doctor?->address ?? '') }}</textarea>
             <x-input-error class="mt-2" :messages="$errors->get('address')" />
         </div>
 
@@ -79,7 +79,7 @@
 
                 <div>
                     <x-input-label for="gender" :value="__('Gender')" />
-                    <select id="gender" name="gender" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20">
+                    <select id="gender" name="gender" class="mt-1 block w-full rounded-lg border-zinc-900/15 dark:border-white/15 bg-white dark:bg-[#111214] text-sm text-zinc-900 dark:text-zinc-100 shadow-xs focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-[#0f766e]/20">
                         <option value="">Select Gender</option>
                         <option value="male" {{ old('gender', $patient?->gender) === 'male' ? 'selected' : '' }}>Male</option>
                         <option value="female" {{ old('gender', $patient?->gender) === 'female' ? 'selected' : '' }}>Female</option>
@@ -126,7 +126,7 @@
 
             <div>
                 <x-input-label for="bio" :value="__('Doctor Professional Bio')" />
-                <textarea id="bio" name="bio" rows="3" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20" placeholder="Brief description of experience, specialties, and patient care philosophy...">{{ old('bio', $doctor?->bio) }}</textarea>
+                <textarea id="bio" name="bio" rows="3" class="mt-1 block w-full rounded-lg border-zinc-900/15 dark:border-white/15 bg-white dark:bg-[#111214] text-sm text-zinc-900 dark:text-zinc-100 shadow-xs focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-[#0f766e]/20" placeholder="Brief description of experience, specialties, and patient care philosophy...">{{ old('bio', $doctor?->bio) }}</textarea>
                 <x-input-error class="mt-2" :messages="$errors->get('bio')" />
             </div>
         @endif

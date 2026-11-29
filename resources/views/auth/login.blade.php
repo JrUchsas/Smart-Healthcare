@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h1 class="text-xl font-medium tracking-tight text-zinc-900">Sign in to Smart Healthcare</h1>
-        <p class="text-sm text-zinc-600 mt-1">Access your patient, doctor, or administrator portal</p>
+        <h1 class="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">Sign in to Smart Healthcare</h1>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Access your patient, doctor, or administrator portal</p>
     </div>
 
     <!-- Session Status -->
@@ -32,14 +32,14 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-zinc-300 text-[#0f766e] shadow-xs focus:ring-[#0f766e]" name="remember">
-                <span class="ms-2 text-sm text-zinc-600">{{ __('Remember me') }}</span>
+                <input id="remember_me" type="checkbox" class="rounded border-zinc-300 dark:border-zinc-600 dark:bg-[#111214] text-[#0f766e] shadow-xs focus:ring-[#0f766e]" name="remember">
+                <span class="ms-2 text-sm text-zinc-600 dark:text-zinc-400">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <div class="flex items-center justify-between mt-5">
             @if (Route::has('password.request'))
-                <a class="text-sm text-zinc-600 hover:text-zinc-900 underline underline-offset-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]" href="{{ route('password.request') }}">
+                <a class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline underline-offset-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
@@ -50,10 +50,10 @@
         </div>
 
         <!-- Register Link -->
-        <div class="mt-6 pt-5 border-t border-zinc-900/10 text-center">
-            <p class="text-sm text-zinc-600">
+        <div class="mt-6 pt-5 border-t border-zinc-900/10 dark:border-white/10 text-center">
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">
                 Don't have an account?
-                <a class="font-medium text-[#0f766e] hover:text-[#115e59] underline underline-offset-4 ms-1" href="{{ route('register.patient') }}">
+                <a class="font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:text-[#115e59] dark:hover:text-[#5eead4] underline underline-offset-4 ms-1" href="{{ route('register.patient') }}">
                     Register
                 </a>
             </p>

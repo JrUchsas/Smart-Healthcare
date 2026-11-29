@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h1 class="text-xl font-medium tracking-tight text-zinc-900">Create an account</h1>
-        <p class="text-sm text-zinc-600 mt-1">Select your role to set up your Smart Healthcare profile</p>
+        <h1 class="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">Create an account</h1>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Select your role to set up your Smart Healthcare profile</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}">
@@ -11,13 +11,13 @@
         <div class="mb-4">
             <x-input-label for="user_type" :value="__('Account role')" />
             <div class="grid grid-cols-2 gap-3 mt-1.5">
-                <label class="flex items-center p-3 border border-zinc-900/15 rounded-lg cursor-pointer hover:bg-[#f7f6f3] has-[:checked]:border-[#0f766e] has-[:checked]:bg-[#e6f3f1]/60 transition-colors duration-150">
+                <label class="flex items-center p-3 border border-zinc-900/15 dark:border-white/15 rounded-lg cursor-pointer hover:bg-[#f6f5f1] dark:hover:bg-[#222429] has-[:checked]:border-[#0f766e] dark:has-[:checked]:border-[#2dd4bf] has-[:checked]:bg-[#0f766e]/10 transition-colors duration-150">
                     <input type="radio" name="user_type" value="patient" class="text-[#0f766e] focus:ring-[#0f766e]" {{ old('user_type', 'patient') === 'patient' ? 'checked' : '' }}>
-                    <span class="ms-2 text-sm font-medium text-zinc-800">Patient</span>
+                    <span class="ms-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">Patient</span>
                 </label>
-                <label class="flex items-center p-3 border border-zinc-900/15 rounded-lg cursor-pointer hover:bg-[#f7f6f3] has-[:checked]:border-[#0f766e] has-[:checked]:bg-[#e6f3f1]/60 transition-colors duration-150">
+                <label class="flex items-center p-3 border border-zinc-900/15 dark:border-white/15 rounded-lg cursor-pointer hover:bg-[#f6f5f1] dark:hover:bg-[#222429] has-[:checked]:border-[#0f766e] dark:has-[:checked]:border-[#2dd4bf] has-[:checked]:bg-[#0f766e]/10 transition-colors duration-150">
                     <input type="radio" name="user_type" value="doctor" class="text-[#0f766e] focus:ring-[#0f766e]" {{ old('user_type') === 'doctor' ? 'checked' : '' }}>
-                    <span class="ms-2 text-sm font-medium text-zinc-800">Doctor</span>
+                    <span class="ms-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">Doctor</span>
                 </label>
             </div>
             <x-input-error :messages="$errors->get('user_type')" class="mt-2" />
@@ -61,7 +61,7 @@
         </div>
 
         <div class="flex items-center justify-between mt-6">
-            <a class="text-sm text-zinc-600 hover:text-zinc-900 underline underline-offset-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]" href="{{ route('login') }}">
+            <a class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline underline-offset-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

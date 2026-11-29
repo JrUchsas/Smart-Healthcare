@@ -1,10 +1,10 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h1 class="text-xl font-medium tracking-tight text-zinc-900">Create Patient Account</h1>
-        <p class="text-sm text-zinc-600 mt-1">Book appointments and manage your health records</p>
-        <div class="mt-3 px-3 py-2 bg-[#f7f6f3] border border-zinc-900/10 rounded-lg text-xs text-zinc-700 flex items-center justify-between">
+        <h1 class="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">Create Patient Account</h1>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Book appointments and manage your health records</p>
+        <div class="mt-3 px-3 py-2 bg-[#f6f5f1] dark:bg-[#222429] border border-zinc-900/10 dark:border-white/10 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 flex items-center justify-between">
             <span>Are you a medical doctor?</span>
-            <a href="{{ route('register.doctor') }}" class="font-medium text-[#0f766e] hover:text-[#115e59] underline underline-offset-2">Register as a Doctor</a>
+            <a href="{{ route('register.doctor') }}" class="font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:text-[#115e59] underline underline-offset-2">Register as a Doctor</a>
         </div>
     </div>
 
@@ -40,7 +40,7 @@
         </div>
 
         <div class="flex items-center justify-between mt-6">
-            <a class="text-sm text-zinc-600 hover:text-zinc-900 underline underline-offset-4 rounded-md" href="{{ route('login') }}">
+            <a class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline underline-offset-4 rounded-md" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 
