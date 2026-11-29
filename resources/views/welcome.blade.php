@@ -107,153 +107,393 @@
                         </div>
                     </div>
 
-                    {{-- Rising Product Preview Window --}}
+                    {{-- Rising Product Preview Window (Mirrors Actual Application) --}}
                     <div class="mt-12 sm:mt-16 rounded-t-2xl border border-b-0 border-zinc-900/10 dark:border-white/[0.08] bg-white dark:bg-[#19191b] shadow-[0_20px_56px_rgba(24,24,27,0.08)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.6)] overflow-hidden">
-                        {{-- Window Chrome --}}
-                        <div class="h-11 px-4 sm:px-6 border-b border-zinc-900/10 dark:border-white/[0.08] bg-[#eeece6] dark:bg-[#0f0f10] flex items-center justify-between">
+                        {{-- Window Chrome + Portal Switcher --}}
+                        <div class="min-h-11 px-4 sm:px-5 py-2 border-b border-zinc-900/10 dark:border-white/[0.08] bg-[#eeece6] dark:bg-[#0f0f10] flex flex-wrap items-center justify-between gap-3">
                             <div class="flex items-center gap-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">
                                 <span class="w-2 h-2 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf]"></span>
-                                <span>Clinic portal</span>
+                                <span>Smart Healthcare</span>
                                 <span class="opacity-50">/</span>
-                                <span class="text-zinc-700 dark:text-[#a1a1a6]">Consultation overview</span>
+                                <span id="preview-breadcrumb" class="text-zinc-700 dark:text-[#a1a1a6]">Patient portal</span>
                             </div>
-                            <div class="flex items-center gap-4 text-[12px] font-mono tabular-nums text-zinc-600 dark:text-[#a1a1a6]">
-                                <span>APT-2026-0418</span>
-                                <span class="hidden sm:inline text-zinc-500 dark:text-[#85858b]">Slot-locked &middot; PDF Rx</span>
+
+                            <div class="inline-flex items-center p-0.5 rounded-lg bg-[#e8e5dd] dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08]" role="tablist" aria-label="Preview portal view">
+                                <button type="button" data-portal-tab="patient" class="preview-portal-tab px-2.5 py-1 rounded-md text-[12px] font-medium bg-white dark:bg-[#232325] text-zinc-900 dark:text-[#ededed] transition-colors duration-150 cursor-pointer">
+                                    Patient
+                                </button>
+                                <button type="button" data-portal-tab="doctor" class="preview-portal-tab px-2.5 py-1 rounded-md text-[12px] font-medium text-zinc-600 dark:text-[#85858b] hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150 cursor-pointer">
+                                    Doctor
+                                </button>
+                                <button type="button" data-portal-tab="admin" class="preview-portal-tab px-2.5 py-1 rounded-md text-[12px] font-medium text-zinc-600 dark:text-[#85858b] hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150 cursor-pointer">
+                                    Admin
+                                </button>
                             </div>
                         </div>
 
-                        {{-- Preview Body --}}
-                        <div class="p-4 sm:p-6 space-y-5">
-                            {{-- 4-Stat Telemetry Strip --}}
-                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
-                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Active specialists</p>
-                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
-                                        24 <span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">doctors</span>
-                                    </p>
-                                    <p class="mt-2 text-[12px] font-mono text-[#15803d] dark:text-[#4cc38a]">8 departments</p>
+                        {{-- App Shell Replica: Left Sidebar + Main Workspace --}}
+                        <div class="flex flex-col lg:flex-row bg-[#f6f5f1] dark:bg-[#141415]">
+
+                            {{-- Actual Sidebar Replica --}}
+                            <aside class="hidden lg:flex lg:w-56 shrink-0 flex-col justify-between bg-[#eeece6] dark:bg-[#0f0f10] border-r border-zinc-900/10 dark:border-white/[0.08] p-3.5">
+                                <div>
+                                    <div class="px-2 py-1.5 mb-2 flex items-center gap-2 text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">
+                                        <svg width="16" height="16" class="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
+                                        </svg>
+                                        <span>Smart Healthcare</span>
+                                    </div>
+                                    <div class="px-2 mt-3 mb-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#85858b]">Workspace</div>
+
+                                    {{-- Patient Nav --}}
+                                    <ul class="space-y-0.5 text-[12px]" data-portal-nav="patient">
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-[#e8e5dd] dark:bg-[#232325] border border-zinc-900/10 dark:border-white/[0.08] text-zinc-900 dark:text-[#ededed] font-medium">
+                                            <i class="bi bi-speedometer2 text-[#0f766e] dark:text-[#2dd4bf]"></i><span>Dashboard</span>
+                                        </li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-search"></i><span>Find Doctor</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-calendar2-check"></i><span>My Appointments</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-file-medical"></i><span>My Prescriptions</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-chat-dots"></i><span>Messages &amp; Chat</span></li>
+                                    </ul>
+
+                                    {{-- Doctor Nav --}}
+                                    <ul class="hidden space-y-0.5 text-[12px]" data-portal-nav="doctor">
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-[#e8e5dd] dark:bg-[#232325] border border-zinc-900/10 dark:border-white/[0.08] text-zinc-900 dark:text-[#ededed] font-medium">
+                                            <i class="bi bi-speedometer2 text-[#0f766e] dark:text-[#2dd4bf]"></i><span>Dashboard</span>
+                                        </li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-calendar-range"></i><span>Schedules &amp; Availability</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-check2-all"></i><span>Completed Consultations</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-chat-dots"></i><span>Messages &amp; Chat</span></li>
+                                    </ul>
+
+                                    {{-- Admin Nav --}}
+                                    <ul class="hidden space-y-0.5 text-[12px]" data-portal-nav="admin">
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-[#e8e5dd] dark:bg-[#232325] border border-zinc-900/10 dark:border-white/[0.08] text-zinc-900 dark:text-[#ededed] font-medium">
+                                            <i class="bi bi-speedometer2 text-[#0f766e] dark:text-[#2dd4bf]"></i><span>Dashboard</span>
+                                        </li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-hospital"></i><span>Departments</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-person-badge"></i><span>Doctors</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-clock-history"></i><span>Appointment History</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-graph-up-arrow"></i><span>Revenue Reports</span></li>
+                                        <li class="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-zinc-600 dark:text-[#85858b]"><i class="bi bi-journal-text"></i><span>Activity Logs</span></li>
+                                    </ul>
                                 </div>
 
-                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
-                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Morning shift slots</p>
-                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
-                                        18 <span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">open</span>
-                                    </p>
-                                    <p class="mt-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">30 min intervals</p>
+                                <div class="pt-3 border-t border-zinc-900/10 dark:border-white/[0.08] px-2 flex items-center gap-2 text-[11px] text-zinc-500 dark:text-[#85858b]">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
+                                    <span id="preview-sidebar-role">Patient portal</span>
+                                </div>
+                            </aside>
+
+                            {{-- Actual Main Workspace Replica --}}
+                            <div class="flex-1 p-4 sm:p-6 space-y-5 min-w-0">
+
+                                {{-- Top Header Inside App --}}
+                                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-900/10 dark:border-white/[0.08]">
+                                    <div>
+                                        <h2 id="preview-page-title" class="text-[17px] sm:text-[19px] font-medium text-zinc-900 dark:text-[#ededed] tracking-[-0.015em]">
+                                            Patient Health Portal &amp; Overview
+                                        </h2>
+                                        <p class="text-[12px] text-zinc-500 dark:text-[#85858b] mt-0.5 font-mono">
+                                            {{ now()->format('l, d M Y') }}
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] text-zinc-600 dark:text-[#a1a1a6] relative">
+                                            <i class="bi bi-bell text-[13px]"></i>
+                                            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#e5484d] text-white text-[9px] font-mono flex items-center justify-center">2</span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-2 h-8 px-2.5 rounded-lg bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] text-[12px] text-zinc-800 dark:text-[#ededed]">
+                                            <span id="preview-user-avatar" class="w-5 h-5 rounded bg-[#e8e5dd] dark:bg-[#232325] text-[10px] font-mono flex items-center justify-center">T</span>
+                                            <span id="preview-user-name" class="font-medium">Tariqul Islam</span>
+                                            <span id="preview-user-role" class="text-zinc-500 dark:text-[#85858b] hidden sm:inline">Patient</span>
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
-                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Consultation fee</p>
-                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-[#0f766e] dark:text-[#2dd4bf] tabular-nums">
-                                        ৳800<span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">.00</span>
-                                    </p>
-                                    <p class="mt-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">Instant invoice</p>
-                                </div>
-
-                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
-                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Digital Rx issued</p>
-                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
-                                        RX-0891
-                                    </p>
-                                    <p class="mt-2 text-[12px] font-mono text-[#15803d] dark:text-[#4cc38a]">PDF ready</p>
-                                </div>
-                            </div>
-
-                            {{-- Bottom Split: Weekly Consultation Cadence + Active Consultations & Rx --}}
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                                {{-- Weekly Consultation Cadence --}}
-                                <div class="lg:col-span-7 bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 sm:p-5">
-                                    <div class="flex items-center justify-between mb-4">
-                                        <div>
-                                            <p class="text-[14px] font-medium text-zinc-900 dark:text-[#ededed]">Consultation volume</p>
-                                            <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">7-day completed visits</p>
+                                {{-- ═══ PANEL 1: PATIENT DASHBOARD (Actual patient/dashboard.blade.php) ═══ --}}
+                                <div class="space-y-5" data-portal-panel="patient">
+                                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Upcoming appointments</span>
+                                                <i class="bi bi-calendar2-check text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">2</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Pending and confirmed</p>
                                         </div>
-                                        <span id="preview-bar-readout" class="text-[12px] font-mono tabular-nums text-[#0f766e] dark:text-[#2dd4bf]">Today &middot; 28 visits</span>
-                                    </div>
-                                    <div class="h-36 flex items-end gap-2 sm:gap-3 pt-4 border-b border-zinc-900/10 dark:border-white/[0.08] pb-2" id="preview-cadence-bars">
-                                        @php
-                                            $previewBars = [
-                                                ['day' => 'Mon', 'h' => 58, 'visits' => 22, 'active' => false],
-                                                ['day' => 'Tue', 'h' => 74, 'visits' => 26, 'active' => false],
-                                                ['day' => 'Wed', 'h' => 46, 'visits' => 17, 'active' => false],
-                                                ['day' => 'Thu', 'h' => 66, 'visits' => 24, 'active' => false],
-                                                ['day' => 'Fri', 'h' => 38, 'visits' => 14, 'active' => false],
-                                                ['day' => 'Sat', 'h' => 52, 'visits' => 19, 'active' => false],
-                                                ['day' => 'Sun', 'h' => 82, 'visits' => 28, 'active' => true],
-                                            ];
-                                        @endphp
-                                        @foreach ($previewBars as $bar)
-                                            <button type="button"
-                                                    data-day="{{ $bar['day'] }}"
-                                                    data-visits="{{ $bar['visits'] }}"
-                                                    class="preview-bar-btn flex-1 flex flex-col items-center justify-end h-full gap-1.5 cursor-pointer group focus:outline-none">
-                                                <div class="w-full flex items-end justify-center flex-1">
-                                                    <div class="preview-bar-fill w-full max-w-[36px] rounded-t transition-colors duration-150 {{ $bar['active'] ? 'bg-[#0f766e] dark:bg-[#14b8a6]' : 'bg-zinc-300 dark:bg-[#2a2a2e] group-hover:bg-zinc-400 dark:group-hover:bg-[#3a3a40]' }}"
-                                                         style="height: {{ $bar['h'] }}%"></div>
-                                                </div>
-                                            </button>
-                                        @endforeach
-                                    </div>
-                                    <div class="flex items-center gap-2 sm:gap-3 pt-2">
-                                        @foreach ($previewBars as $bar)
-                                            <div class="flex-1 text-center text-[11px] font-mono {{ $bar['active'] ? 'text-zinc-900 dark:text-[#ededed]' : 'text-zinc-500 dark:text-[#85858b]' }}">
-                                                {{ $bar['day'] }}
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Completed visits</span>
+                                                <i class="bi bi-patch-check text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
                                             </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                {{-- Recent Appointments & Prescriptions --}}
-                                <div class="lg:col-span-5 bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col justify-between">
-                                    <div class="flex items-center justify-between mb-3">
-                                        <p class="text-[14px] font-medium text-zinc-900 dark:text-[#ededed]">Today's schedule</p>
-                                        <span class="text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">3 consultations</span>
-                                    </div>
-                                    <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08]">
-                                        <div class="py-2.5 flex items-center justify-between gap-3">
-                                            <div class="flex items-center gap-2.5 min-w-0">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a] shrink-0"></span>
-                                                <div class="min-w-0">
-                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Nadia Rahman</p>
-                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Cardiology &middot; 10:00 AM</p>
-                                                </div>
-                                            </div>
-                                            <div class="text-right font-mono tabular-nums shrink-0">
-                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">৳800.00</p>
-                                                <p class="text-[11px] text-[#15803d] dark:text-[#4cc38a]">Confirmed</p>
-                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">4</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">With issued prescriptions</p>
                                         </div>
-
-                                        <div class="py-2.5 flex items-center justify-between gap-3">
-                                            <div class="flex items-center gap-2.5 min-w-0">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa] shrink-0"></span>
-                                                <div class="min-w-0">
-                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Farhan Ahmed</p>
-                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Neurology &middot; 11:30 AM</p>
-                                                </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Doctors visited</span>
+                                                <i class="bi bi-person-badge text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
                                             </div>
-                                            <div class="text-right font-mono tabular-nums shrink-0">
-                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">RX-0891</p>
-                                                <p class="text-[11px] text-[#0f766e] dark:text-[#2dd4bf]">PDF Ready</p>
-                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">3</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Specialists consulted</p>
                                         </div>
-
-                                        <div class="py-2.5 flex items-center justify-between gap-3">
-                                            <div class="flex items-center gap-2.5 min-w-0">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] shrink-0"></span>
-                                                <div class="min-w-0">
-                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Samira Chowdhury</p>
-                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Pediatrics &middot; 02:00 PM</p>
-                                                </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Total spent</span>
+                                                <i class="bi bi-credit-card text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
                                             </div>
-                                            <div class="text-right font-mono tabular-nums shrink-0">
-                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">৳650.00</p>
-                                                <p class="text-[11px] text-zinc-500 dark:text-[#85858b]">Open slot</p>
-                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-[#0f766e] dark:text-[#2dd4bf] tabular-nums">৳3,250.00</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Paid consultation fees</p>
                                         </div>
                                     </div>
+
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                        <div class="lg:col-span-7 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl overflow-hidden">
+                                            <div class="px-4 py-3 border-b border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between">
+                                                <span class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">My Upcoming Appointments</span>
+                                                <span class="text-[11px] font-medium px-2.5 py-1 rounded border border-zinc-900/10 dark:border-white/[0.08] text-zinc-600 dark:text-[#a1a1a6]">View All</span>
+                                            </div>
+                                            <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08] text-[12px]">
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div class="min-w-0">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="font-mono text-[11px] text-zinc-500 dark:text-[#85858b]">APT-2026-0418</span>
+                                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-[#4cc38a]/15 text-[#15803d] dark:text-[#4cc38a]">Confirmed</span>
+                                                        </div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] mt-1 truncate">Dr. Nadia Rahman &middot; Cardiology</p>
+                                                        <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">02 Dec 2026 &middot; 10:00 AM – 10:30 AM</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded border border-zinc-900/15 dark:border-white/[0.08] text-[11px] font-medium text-zinc-700 dark:text-[#ededed] shrink-0">Invoice</span>
+                                                </div>
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div class="min-w-0">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="font-mono text-[11px] text-zinc-500 dark:text-[#85858b]">APT-2026-0421</span>
+                                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-[#f59e0b]/15 text-[#a16207] dark:text-[#f59e0b]">Pending</span>
+                                                        </div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] mt-1 truncate">Dr. Farhan Ahmed &middot; Neurology</p>
+                                                        <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">04 Dec 2026 &middot; 03:30 PM – 04:00 PM</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[11px] font-medium shrink-0">Pay Now</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="lg:col-span-5 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 flex flex-col justify-between gap-4">
+                                            <div>
+                                                <div class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] pb-3 border-b border-zinc-900/10 dark:border-white/[0.08]">Account &amp; Profile Settings</div>
+                                                <div class="flex items-center gap-3 pt-3">
+                                                    <div class="w-10 h-10 rounded-lg bg-[#e8e5dd] dark:bg-[#232325] border border-zinc-900/10 dark:border-white/[0.08] font-mono text-[13px] flex items-center justify-center text-zinc-900 dark:text-[#ededed]">T</div>
+                                                    <div class="min-w-0">
+                                                        <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Tariqul Islam</p>
+                                                        <p class="text-[12px] text-zinc-500 dark:text-[#85858b] truncate">tariqul@example.com</p>
+                                                    </div>
+                                                </div>
+                                                <p class="text-[12px] text-zinc-600 dark:text-[#a1a1a6] mt-3 leading-relaxed">
+                                                    Keep your contact details, blood group, and emergency contact current for attending physicians.
+                                                </p>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <span class="text-center py-1.5 rounded-lg border border-zinc-900/15 dark:border-white/[0.08] text-[12px] font-medium text-zinc-700 dark:text-[#ededed]">Edit Profile</span>
+                                                <span class="text-center py-1.5 rounded-lg bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[12px] font-medium">Find Doctor</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                {{-- ═══ PANEL 2: DOCTOR DASHBOARD (Actual doctor/dashboard.blade.php) ═══ --}}
+                                <div class="hidden space-y-5" data-portal-panel="doctor">
+                                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Today's appointments</span>
+                                                <i class="bi bi-calendar-event text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">5</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Scheduled consultations</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Completed today</span>
+                                                <i class="bi bi-check2-circle text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">3</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Prescriptions issued</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Total patients</span>
+                                                <i class="bi bi-people text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">48</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Patients treated</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Monthly earnings</span>
+                                                <i class="bi bi-wallet2 text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-[#0f766e] dark:text-[#2dd4bf] tabular-nums">৳38,400.00</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Paid consultations</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                        <div class="lg:col-span-7 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl overflow-hidden">
+                                            <div class="px-4 py-3 border-b border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between">
+                                                <span class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">Today's Consultation Schedule</span>
+                                                <span class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">{{ now()->format('d M Y') }}</span>
+                                            </div>
+                                            <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08] text-[12px]">
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div class="min-w-0">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="font-mono text-[11px] text-zinc-500 dark:text-[#85858b]">APT-2026-0415</span>
+                                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-[#4cc38a]/15 text-[#15803d] dark:text-[#4cc38a]">Paid</span>
+                                                        </div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] mt-1">Anika Tabassum</p>
+                                                        <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">09:30 AM – 10:00 AM</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded border border-[#4cc38a]/30 text-[#15803d] dark:text-[#4cc38a] text-[11px] font-medium shrink-0">View Rx</span>
+                                                </div>
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div class="min-w-0">
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="font-mono text-[11px] text-zinc-500 dark:text-[#85858b]">APT-2026-0418</span>
+                                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-[#4cc38a]/15 text-[#15803d] dark:text-[#4cc38a]">Paid</span>
+                                                        </div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] mt-1">Tariqul Islam</p>
+                                                        <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">10:00 AM – 10:30 AM</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[11px] font-medium shrink-0">Prescribe</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="lg:col-span-5 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 flex flex-col justify-between gap-4">
+                                            <div>
+                                                <div class="flex items-center justify-between pb-3 border-b border-zinc-900/10 dark:border-white/[0.08]">
+                                                    <span class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">Upcoming Practice Shifts</span>
+                                                    <span class="px-2 py-0.5 rounded bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[11px] font-medium">+ Add Shift</span>
+                                                </div>
+                                                <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08] text-[12px]">
+                                                    <div class="py-2.5 flex items-center justify-between">
+                                                        <div>
+                                                            <p class="font-medium text-zinc-900 dark:text-[#ededed]">02 Dec 2026</p>
+                                                            <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">09:00 AM – 01:00 PM</p>
+                                                        </div>
+                                                        <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-[#0f766e]/10 text-[#0f766e] dark:text-[#2dd4bf]">6 / 8 Booked</span>
+                                                    </div>
+                                                    <div class="py-2.5 flex items-center justify-between">
+                                                        <div>
+                                                            <p class="font-medium text-zinc-900 dark:text-[#ededed]">03 Dec 2026</p>
+                                                            <p class="text-[11px] font-mono text-zinc-500 dark:text-[#85858b]">04:00 PM – 08:00 PM</p>
+                                                        </div>
+                                                        <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-[#0f766e]/10 text-[#0f766e] dark:text-[#2dd4bf]">3 / 8 Booked</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <span class="text-center py-1.5 rounded-lg border border-zinc-900/15 dark:border-white/[0.08] text-[12px] font-medium text-zinc-700 dark:text-[#ededed]">View All Shifts</span>
+                                                <span class="text-center py-1.5 rounded-lg border border-zinc-900/15 dark:border-white/[0.08] text-[12px] font-medium text-zinc-700 dark:text-[#ededed]">History</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- ═══ PANEL 3: ADMIN DASHBOARD (Actual admin/dashboard.blade.php) ═══ --}}
+                                <div class="hidden space-y-5" data-portal-panel="admin">
+                                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Total doctors</span>
+                                                <i class="bi bi-person-badge text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">18</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Registered practitioners</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6] inline-flex items-center gap-1.5">Pending approvals <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span></span>
+                                                <i class="bi bi-hourglass-split text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">2</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Awaiting verification</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Total patients</span>
+                                                <i class="bi bi-people text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">214</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">Active patient accounts</p>
+                                        </div>
+                                        <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12px] text-zinc-600 dark:text-[#a1a1a6]">Total revenue</span>
+                                                <i class="bi bi-arrow-up-right text-[13px] text-zinc-400 dark:text-[#85858b]"></i>
+                                            </div>
+                                            <p class="mt-2 text-[24px] font-medium leading-none text-[#0f766e] dark:text-[#2dd4bf] tabular-nums">৳148,200.00</p>
+                                            <p class="mt-1.5 text-[11px] text-zinc-500 dark:text-[#85858b]">View financial ledger</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                        <div class="lg:col-span-7 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl overflow-hidden">
+                                            <div class="px-4 py-3 border-b border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between">
+                                                <span class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">Recent Appointments Monitor</span>
+                                                <span class="text-[11px] font-medium px-2.5 py-1 rounded border border-zinc-900/10 dark:border-white/[0.08] text-zinc-600 dark:text-[#a1a1a6]">View History</span>
+                                            </div>
+                                            <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08] text-[12px]">
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed]">Tariqul Islam</p>
+                                                        <p class="text-[11px] text-zinc-500 dark:text-[#85858b]">Dr. Nadia Rahman &middot; Cardiology</p>
+                                                    </div>
+                                                    <div class="text-right font-mono tabular-nums">
+                                                        <p class="text-zinc-900 dark:text-[#ededed]">৳800.00</p>
+                                                        <span class="text-[10px] text-[#15803d] dark:text-[#4cc38a]">Confirmed &middot; Paid</span>
+                                                    </div>
+                                                </div>
+                                                <div class="px-4 py-3 flex items-center justify-between gap-3">
+                                                    <div>
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed]">Mehedi Hasan</p>
+                                                        <p class="text-[11px] text-zinc-500 dark:text-[#85858b]">Dr. Samira Chowdhury &middot; Pediatrics</p>
+                                                    </div>
+                                                    <div class="text-right font-mono tabular-nums">
+                                                        <p class="text-zinc-900 dark:text-[#ededed]">৳650.00</p>
+                                                        <span class="text-[10px] text-[#0284c7] dark:text-[#60a5fa]">Completed &middot; Paid</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="lg:col-span-5 bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl overflow-hidden">
+                                            <div class="px-4 py-3 border-b border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between">
+                                                <span class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed]">Doctor Approval Queue</span>
+                                                <span class="text-[11px] font-medium px-2.5 py-1 rounded border border-zinc-900/10 dark:border-white/[0.08] text-zinc-600 dark:text-[#a1a1a6]">Manage All</span>
+                                            </div>
+                                            <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08] text-[12px]">
+                                                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                                                    <div class="min-w-0">
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Mahbub Karim</p>
+                                                        <p class="text-[11px] text-zinc-500 dark:text-[#85858b] font-mono">MBBS, FCPS</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[11px] font-medium shrink-0">Review &amp; Assign</span>
+                                                </div>
+                                                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                                                    <div class="min-w-0">
+                                                        <p class="font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Nusrat Jahan</p>
+                                                        <p class="text-[11px] text-zinc-500 dark:text-[#85858b] font-mono">MBBS, MD</p>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded bg-[#18181b] dark:bg-[#ededed] text-white dark:text-[#141415] text-[11px] font-medium shrink-0">Review &amp; Assign</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -354,23 +594,64 @@
     <script src="{{ asset('js/theme-toggle.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            var container = document.getElementById('preview-cadence-bars');
-            var readout = document.getElementById('preview-bar-readout');
-            if (!container || !readout) return;
-
-            container.addEventListener('click', function (e) {
-                var btn = e.target.closest('.preview-bar-btn');
-                if (!btn) return;
-                container.querySelectorAll('.preview-bar-fill').forEach(function (el) {
-                    el.classList.remove('bg-[#0f766e]', 'dark:bg-[#14b8a6]');
-                    el.classList.add('bg-zinc-300', 'dark:bg-[#2a2a2e]');
-                });
-                var fill = btn.querySelector('.preview-bar-fill');
-                if (fill) {
-                    fill.classList.remove('bg-zinc-300', 'dark:bg-[#2a2a2e]');
-                    fill.classList.add('bg-[#0f766e]', 'dark:bg-[#14b8a6]');
+            var meta = {
+                patient: {
+                    breadcrumb: 'Patient portal',
+                    sidebarRole: 'Patient portal',
+                    title: 'Patient Health Portal & Overview',
+                    avatar: 'T',
+                    name: 'Tariqul Islam',
+                    role: 'Patient'
+                },
+                doctor: {
+                    breadcrumb: 'Doctor portal',
+                    sidebarRole: 'Doctor portal',
+                    title: 'Doctor Portal & Practice Overview',
+                    avatar: 'N',
+                    name: 'Dr. Nadia Rahman',
+                    role: 'Doctor'
+                },
+                admin: {
+                    breadcrumb: 'Admin portal',
+                    sidebarRole: 'Admin portal',
+                    title: 'Admin Overview & Control Center',
+                    avatar: 'A',
+                    name: 'Clinic Admin',
+                    role: 'Admin'
                 }
-                readout.textContent = btn.getAttribute('data-day') + ' \u00B7 ' + btn.getAttribute('data-visits') + ' visits';
+            };
+
+            document.querySelectorAll('[data-portal-tab]').forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var target = tab.getAttribute('data-portal-tab');
+                    var info = meta[target];
+                    if (!info) return;
+
+                    document.querySelectorAll('[data-portal-tab]').forEach(function (btn) {
+                        var isActive = btn.getAttribute('data-portal-tab') === target;
+                        btn.classList.toggle('bg-white', isActive);
+                        btn.classList.toggle('dark:bg-[#232325]', isActive);
+                        btn.classList.toggle('text-zinc-900', isActive);
+                        btn.classList.toggle('dark:text-[#ededed]', isActive);
+                        btn.classList.toggle('text-zinc-600', !isActive);
+                        btn.classList.toggle('dark:text-[#85858b]', !isActive);
+                    });
+
+                    document.querySelectorAll('[data-portal-nav]').forEach(function (nav) {
+                        nav.classList.toggle('hidden', nav.getAttribute('data-portal-nav') !== target);
+                    });
+
+                    document.querySelectorAll('[data-portal-panel]').forEach(function (panel) {
+                        panel.classList.toggle('hidden', panel.getAttribute('data-portal-panel') !== target);
+                    });
+
+                    document.getElementById('preview-breadcrumb').textContent = info.breadcrumb;
+                    document.getElementById('preview-sidebar-role').textContent = info.sidebarRole;
+                    document.getElementById('preview-page-title').textContent = info.title;
+                    document.getElementById('preview-user-avatar').textContent = info.avatar;
+                    document.getElementById('preview-user-name').textContent = info.name;
+                    document.getElementById('preview-user-role').textContent = info.role;
+                });
             });
         });
     </script>
