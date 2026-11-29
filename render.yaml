@@ -42,6 +42,14 @@ services:
         value: sync
       - key: LOG_CHANNEL
         value: stderr
+      - key: MAIL_MAILER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        value: onboarding@resend.dev
+      - key: MAIL_FROM_NAME
+        value: "Smart Healthcare"
       - key: SEED_ON_DEPLOY
         value: "true"
 
