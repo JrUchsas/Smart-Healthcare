@@ -60,9 +60,8 @@
                                                                id="edit-slot-{{ $slot->id }}" 
                                                                value="{{ $slot->id }}" 
                                                                {{ (int) old('appointment_slot_id', $appointment->appointment_slot_id) === (int) $slot->id ? 'checked' : '' }}>
-                                                        <label class="btn btn-outline-primary btn-sm px-3 py-1.5 fw-semibold" for="edit-slot-{{ $slot->id }}">
-                                                            <i class="bi bi-clock me-1"></i>
-                                                            {{ \Carbon\Carbon::parse($slot->start_time)->format('h:i A') }} - {{ \Carbon\Carbon::parse($slot->end_time)->format('h:i A') }}
+                                                        <label class="btn btn-outline-primary btn-sm px-3 py-2 sh-mono" for="edit-slot-{{ $slot->id }}">
+                                                            {{ \Carbon\Carbon::parse($slot->start_time)->format('h:i A') }} – {{ \Carbon\Carbon::parse($slot->end_time)->format('h:i A') }}
                                                         </label>
                                                     </div>
                                                 @endforeach

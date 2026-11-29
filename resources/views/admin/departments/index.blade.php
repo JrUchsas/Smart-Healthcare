@@ -4,9 +4,9 @@
 @section('page_title', 'Department Management')
 
 @section('content')
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-hospital text-primary me-2"></i>Medical Departments List</h5>
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-hospital"></i><span>Medical Departments List</span></h6>
             <a href="{{ route('admin.departments.create') }}" class="btn btn-primary btn-sm">
                 <i class="bi bi-plus-lg me-1"></i> Add New Department
             </a>

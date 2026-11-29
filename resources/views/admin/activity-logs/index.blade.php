@@ -7,10 +7,10 @@
 <div class="container-fluid px-0">
 
     {{-- Header & Search Form --}}
-    <div class="card shadow-sm border-0 mb-4">
+    <div class="card mb-4">
         <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-shield-check me-2 text-primary"></i>System Audit Trail & Activity Logs</h5>
+                <h6 class="mb-0 fw-semibold">System Audit Trail & Activity Logs</h6>
             </div>
 
             <div class="d-flex gap-2 ms-auto flex-wrap align-items-center">
@@ -19,9 +19,9 @@
                     @if(!empty($action))
                         <input type="hidden" name="action" value="{{ $action }}">
                     @endif
-                    <div class="input-group input-group-sm" style="max-width: 280px;">
-                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search event, user, description...">
+                    <div class="input-group input-group-sm" style="max-width: 260px;">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" value="{{ $search }}" class="form-control border-start-0 ps-0" placeholder="Search event, user, description">
                         <button class="btn btn-primary" type="submit">Search</button>
                     </div>
                 </form>
@@ -31,7 +31,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-outline-danger btn-sm" title="Clear All Activity Logs">
-                        <i class="bi bi-trash3 me-1"></i> Clear All Logs
+                        Clear All Logs
                     </button>
                 </form>
             </div>
@@ -43,27 +43,26 @@
         @csrf
         @method('DELETE')
 
-        <div class="card shadow-sm border-0 mb-3 d-none" id="bulk-actions-bar">
-            <div class="card-body py-2 px-4 bg-light d-flex align-items-center justify-content-between">
-                <span class="fw-semibold text-dark small" id="selected-count-label">0 logs selected</span>
+        <div class="card mb-3 d-none" id="bulk-actions-bar">
+            <div class="card-body py-2 px-4 d-flex align-items-center justify-content-between" style="background-color: var(--sh-raised);">
+                <span class="fw-medium small" id="selected-count-label">0 logs selected</span>
                 <button type="submit" class="btn btn-danger btn-sm px-3">
-                    <i class="bi bi-trash me-1"></i> Delete Selected Logs
+                    Delete Selected Logs
                 </button>
             </div>
         </div>
 
-        <div class="card shadow-sm border-0">
+        <div class="card">
             <div class="card-body p-0">
                 @if($logs->isEmpty())
                     <div class="text-center py-5">
-                        <i class="bi bi-journal-x text-muted display-4"></i>
-                        <h5 class="mt-3 fw-semibold text-secondary">No Activity Logs Found</h5>
-                        <p class="text-muted small">System audit events will automatically record as users book appointments, issue prescriptions, and manage settings.</p>
+                        <h6 class="fw-medium mb-1">No Activity Logs Found</h6>
+                        <p class="text-muted mb-0" style="font-size: 0.875rem;">System audit events will automatically record as users book appointments, issue prescriptions, and manage settings.</p>
                     </div>
                 @else
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="table-light border-bottom">
+                            <thead>
                                 <tr>
                                     <th class="ps-3" style="width: 40px;">
                                         <input type="checkbox" id="select-all-checkbox" class="form-check-input">
@@ -80,17 +79,17 @@
                                 @foreach($logs as $log)
                                     @php
                                         $userRole = 'System';
-                                        $badgeColor = 'bg-secondary';
+                                        $badgeColor = 'bg-secondary-subtle';
                                         if ($log->user) {
                                             if ($log->user->hasRole('Admin') || $log->user->user_type === 'admin') {
                                                 $userRole = 'Admin';
-                                                $badgeColor = 'bg-danger-subtle text-danger border-danger';
+                                                $badgeColor = 'bg-danger-subtle';
                                             } elseif ($log->user->hasRole('Doctor') || $log->user->user_type === 'doctor') {
                                                 $userRole = 'Doctor';
-                                                $badgeColor = 'bg-primary-subtle text-primary border-primary';
+                                                $badgeColor = 'bg-primary-subtle';
                                             } elseif ($log->user->hasRole('Patient') || $log->user->user_type === 'patient') {
                                                 $userRole = 'Patient';
-                                                $badgeColor = 'bg-info-subtle text-info border-info';
+                                                $badgeColor = 'bg-info-subtle';
                                             }
                                         }
                                     @endphp
@@ -99,43 +98,43 @@
                                             <input type="checkbox" name="ids[]" value="{{ $log->id }}" class="form-check-input log-item-checkbox">
                                         </td>
                                         <td>
-                                            <span class="badge bg-light text-dark border font-monospace fw-bold">#{{ $logs->firstItem() + $loop->index }}</span>
+                                            <span class="badge bg-light sh-mono">#{{ $logs->firstItem() + $loop->index }}</span>
                                         </td>
                                         <td>
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm rounded-circle bg-light text-dark fw-bold d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.85rem;">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="sh-avatar" style="width: 32px; height: 32px; border-radius: 8px; font-size: 0.75rem;">
                                                     {{ strtoupper(substr($log->user?->name ?? 'S', 0, 1)) }}
                                                 </div>
                                                 <div>
-                                                    <div class="fw-semibold text-dark mb-0">{{ $log->user?->name ?? 'System Process' }}</div>
-                                                    <span class="badge {{ $badgeColor }} border extra-small" style="font-size: 0.7rem;">
+                                                    <div class="fw-medium mb-0">{{ $log->user?->name ?? 'System Process' }}</div>
+                                                    <span class="badge {{ $badgeColor }}" style="font-size: 0.7rem;">
                                                         {{ $userRole }}
                                                     </span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="badge bg-dark-subtle text-dark border font-monospace">
-                                                <i class="bi bi-folder2 me-1"></i>{{ $log->module ?? 'System' }}
+                                            <span class="badge bg-light sh-mono">
+                                                {{ $log->module ?? 'System' }}
                                             </span>
                                         </td>
                                         <td>
-                                            <span class="badge bg-primary-subtle text-primary border fw-semibold">
+                                            <span class="badge bg-primary-subtle">
                                                 {{ $log->action }}
                                             </span>
                                         </td>
                                         <td>
-                                            <div class="text-dark small lh-sm" style="max-width: 380px;">
+                                            <div class="text-secondary" style="max-width: 380px; font-size: 0.8125rem;">
                                                 {{ $log->description }}
                                             </div>
                                         </td>
                                         <td class="text-end pe-4">
-                                            <div class="fw-semibold text-dark small">
-                                                <i class="bi bi-clock me-1 text-muted"></i>{{ $log->created_at?->format('d M Y, h:i A') }}
+                                            <div class="fw-medium sh-figure" style="font-size: 0.8125rem;">
+                                                {{ $log->created_at?->format('d M Y, h:i A') }}
                                             </div>
-                                            <small class="text-muted extra-small" style="font-size: 0.72rem;">
+                                            <div class="text-muted" style="font-size: 0.72rem;">
                                                 {{ $log->created_at?->diffForHumans() }}
-                                            </small>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -143,7 +142,7 @@
                         </table>
                     </div>
                     @if($logs->hasPages())
-                        <div class="px-4 py-3 border-top">
+                        <div class="px-4 py-3 border-top" style="border-color: var(--sh-border) !important;">
                             {{ $logs->links() }}
                         </div>
                     @endif

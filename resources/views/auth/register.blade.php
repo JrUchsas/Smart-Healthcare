@@ -1,18 +1,23 @@
 <x-guest-layout>
+    <div class="mb-6">
+        <h1 class="text-xl font-medium tracking-tight text-zinc-900">Create an account</h1>
+        <p class="text-sm text-zinc-600 mt-1">Select your role to set up your Smart Healthcare profile</p>
+    </div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
         <!-- Account Type Selector -->
         <div class="mb-4">
-            <x-input-label for="user_type" :value="__('I am registering as:')" />
-            <div class="grid grid-cols-2 gap-4 mt-2">
-                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
-                    <input type="radio" name="user_type" value="patient" class="text-indigo-600 focus:ring-indigo-500" {{ old('user_type', 'patient') === 'patient' ? 'checked' : '' }}>
-                    <span class="ms-2 font-semibold text-gray-700">Patient</span>
+            <x-input-label for="user_type" :value="__('Account role')" />
+            <div class="grid grid-cols-2 gap-3 mt-1.5">
+                <label class="flex items-center p-3 border border-zinc-900/15 rounded-lg cursor-pointer hover:bg-[#f7f6f3] has-[:checked]:border-[#0f766e] has-[:checked]:bg-[#e6f3f1]/60 transition-colors duration-150">
+                    <input type="radio" name="user_type" value="patient" class="text-[#0f766e] focus:ring-[#0f766e]" {{ old('user_type', 'patient') === 'patient' ? 'checked' : '' }}>
+                    <span class="ms-2 text-sm font-medium text-zinc-800">Patient</span>
                 </label>
-                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50">
-                    <input type="radio" name="user_type" value="doctor" class="text-indigo-600 focus:ring-indigo-500" {{ old('user_type') === 'doctor' ? 'checked' : '' }}>
-                    <span class="ms-2 font-semibold text-gray-700">Doctor</span>
+                <label class="flex items-center p-3 border border-zinc-900/15 rounded-lg cursor-pointer hover:bg-[#f7f6f3] has-[:checked]:border-[#0f766e] has-[:checked]:bg-[#e6f3f1]/60 transition-colors duration-150">
+                    <input type="radio" name="user_type" value="doctor" class="text-[#0f766e] focus:ring-[#0f766e]" {{ old('user_type') === 'doctor' ? 'checked' : '' }}>
+                    <span class="ms-2 text-sm font-medium text-zinc-800">Doctor</span>
                 </label>
             </div>
             <x-input-error :messages="$errors->get('user_type')" class="mt-2" />
@@ -21,14 +26,14 @@
         <!-- Name -->
         <div>
             <x-input-label for="name" :value="__('Full Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="John Doe" />
+            <x-text-input id="name" class="block mt-1.5 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="Nadia Rahman" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email Address')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="name@example.com" />
+            <x-text-input id="email" class="block mt-1.5 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="name@example.com" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
@@ -36,7 +41,7 @@
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
+            <x-text-input id="password" class="block mt-1.5 w-full"
                             type="password"
                             name="password"
                             required autocomplete="new-password" />
@@ -48,15 +53,15 @@
         <div class="mt-4">
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
+            <x-text-input id="password_confirmation" class="block mt-1.5 w-full"
                             type="password"
                             name="password_confirmation" required autocomplete="new-password" />
 
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+        <div class="flex items-center justify-between mt-6">
+            <a class="text-sm text-zinc-600 hover:text-zinc-900 underline underline-offset-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

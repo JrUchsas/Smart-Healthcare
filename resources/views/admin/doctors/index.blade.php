@@ -4,9 +4,9 @@
 @section('page_title', 'Doctor Directory & Department Assignments')
 
 @section('content')
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-person-badge text-primary me-2"></i>Hospital Doctors Directory</h5>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-person-badge"></i><span>Hospital Doctors Directory</span></h6>
         </div>
         <div class="card-body p-4">
             <div class="table-responsive">

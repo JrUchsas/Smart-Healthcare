@@ -35,7 +35,7 @@
                     <p class="text-sm mt-2 text-gray-800">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="underline text-sm text-zinc-600 hover:text-zinc-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f766e]">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
@@ -64,7 +64,7 @@
         {{-- Physical / Clinic Address --}}
         <div>
             <x-input-label for="address" :value="__('Physical / Clinic Address')" />
-            <textarea id="address" name="address" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" placeholder="Street address, city, state, zip code">{{ old('address', $patient?->address ?? $doctor?->address ?? '') }}</textarea>
+            <textarea id="address" name="address" rows="2" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20" placeholder="Street address, city, state, zip code">{{ old('address', $patient?->address ?? $doctor?->address ?? '') }}</textarea>
             <x-input-error class="mt-2" :messages="$errors->get('address')" />
         </div>
 
@@ -79,7 +79,7 @@
 
                 <div>
                     <x-input-label for="gender" :value="__('Gender')" />
-                    <select id="gender" name="gender" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <select id="gender" name="gender" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20">
                         <option value="">Select Gender</option>
                         <option value="male" {{ old('gender', $patient?->gender) === 'male' ? 'selected' : '' }}>Male</option>
                         <option value="female" {{ old('gender', $patient?->gender) === 'female' ? 'selected' : '' }}>Female</option>
@@ -126,7 +126,7 @@
 
             <div>
                 <x-input-label for="bio" :value="__('Doctor Professional Bio')" />
-                <textarea id="bio" name="bio" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" placeholder="Brief description of experience, specialties, and patient care philosophy...">{{ old('bio', $doctor?->bio) }}</textarea>
+                <textarea id="bio" name="bio" rows="3" class="mt-1 block w-full rounded-lg border-zinc-900/15 text-sm shadow-xs focus:border-[#0f766e] focus:ring-[#0f766e]/20" placeholder="Brief description of experience, specialties, and patient care philosophy...">{{ old('bio', $doctor?->bio) }}</textarea>
                 <x-input-error class="mt-2" :messages="$errors->get('bio')" />
             </div>
         @endif

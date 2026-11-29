@@ -5,11 +5,11 @@
 
 @section('content')
 <div class="container-fluid px-0">
-    <div class="card shadow-sm border-0 mb-4">
+    <div class="card mb-4">
         <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-bell-fill text-primary me-2"></i>Notifications & System Alerts</h5>
-                <small class="text-muted">Important updates regarding your appointments, refunds, and prescriptions</small>
+                <h6 class="mb-0 fw-semibold">Notifications & System Alerts</h6>
+                <div class="text-muted" style="font-size: 0.8125rem;">Updates regarding appointments, refunds, and prescriptions</div>
             </div>
 
             @if($notifications->isNotEmpty())
@@ -17,52 +17,46 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-outline-danger btn-sm">
-                        <i class="bi bi-trash3 me-1"></i> Clear All Notifications
+                        Clear All Notifications
                     </button>
                 </form>
             @endif
         </div>
     </div>
 
-    <div class="card shadow-sm border-0">
+    <div class="card">
         <div class="card-body p-0">
             @if($notifications->isEmpty())
                 <div class="text-center py-5">
-                    <i class="bi bi-bell-slash text-muted display-4"></i>
-                    <h5 class="mt-3 fw-semibold text-secondary">No Notifications Found</h5>
-                    <p class="text-muted small">You will receive alerts here when appointments are booked, updated, or refunded.</p>
+                    <h6 class="fw-medium mb-1">No Notifications Found</h6>
+                    <p class="text-muted mb-0" style="font-size: 0.875rem;">You will receive alerts here when appointments are booked, updated, or refunded.</p>
                 </div>
             @else
                 <div class="list-group list-group-flush">
                     @foreach($notifications as $item)
                         @php
-                            $icon = 'bi-info-circle text-info';
-                            $bg = 'bg-light';
+                            $dotClass = 'sh-status-dot';
                             if ($item->type === 'refund') {
-                                $icon = 'bi-currency-exchange text-success';
-                            } elseif ($item->type === 'chat') {
-                                $icon = 'bi-chat-dots-fill text-primary';
+                                $dotClass = 'sh-status-dot sh-status-dot-positive';
                             } elseif ($item->type === 'appointment_expired' || $item->type === 'warning') {
-                                $icon = 'bi-exclamation-triangle text-warning';
+                                $dotClass = 'sh-status-dot sh-status-dot-warning';
                             }
                         @endphp
-                        <div class="list-group-item p-4 {{ $item->is_read ? 'bg-white' : 'bg-light border-start border-primary border-4' }}">
+                        <div class="list-group-item p-4" style="border-color: var(--sh-border); {{ $item->is_read ? 'background-color: #ffffff;' : 'background-color: #faf9f6; box-shadow: inset 3px 0 0 var(--sh-accent);' }}">
                             <div class="d-flex align-items-start justify-content-between gap-3">
                                 <div class="d-flex align-items-start gap-3">
-                                    <div class="p-2 rounded-circle bg-white shadow-sm border">
-                                        <i class="bi {{ $icon }} fs-4"></i>
-                                    </div>
+                                    <span class="{{ $dotClass }} mt-2 flex-shrink-0"></span>
                                     <div>
-                                        <h6 class="fw-bold mb-1 text-dark">{{ $item->title }}</h6>
-                                        <p class="mb-2 text-secondary small">{{ $item->message }}</p>
-                                        <small class="text-muted extra-small" style="font-size: 0.75rem;">
-                                            <i class="bi bi-clock me-1"></i>{{ $item->created_at?->format('d M Y, h:i A') }} ({{ $item->created_at?->diffForHumans() }})
-                                        </small>
+                                        <h6 class="fw-semibold mb-1">{{ $item->title }}</h6>
+                                        <p class="mb-2 text-secondary" style="font-size: 0.875rem;">{{ $item->message }}</p>
+                                        <div class="text-muted sh-figure" style="font-size: 0.75rem;">
+                                            {{ $item->created_at?->format('d M Y, h:i A') }} ({{ $item->created_at?->diffForHumans() }})
+                                        </div>
                                     </div>
                                 </div>
                                 @if($item->type === 'chat')
-                                    <a href="{{ route('chat.index') }}" class="btn btn-sm btn-outline-primary text-nowrap mt-1">
-                                        <i class="bi bi-chat-dots me-1"></i> Open Chat
+                                    <a href="{{ route('chat.index') }}" class="btn btn-sm btn-outline-secondary text-nowrap">
+                                        Open Chat
                                     </a>
                                 @endif
                             </div>
@@ -71,7 +65,7 @@
                 </div>
 
                 @if($notifications->hasPages())
-                    <div class="px-4 py-3 border-top">
+                    <div class="px-4 py-3 border-top" style="border-color: var(--sh-border) !important;">
                         {{ $notifications->links() }}
                     </div>
                 @endif

@@ -7,86 +7,80 @@
 <div class="container-fluid px-0">
 
     <div class="d-flex align-items-center justify-content-between mb-4">
-        <span class="text-muted">All consultations where a prescription has been issued.</span>
+        <span class="text-muted" style="font-size: 0.875rem;">All consultations where a prescription has been issued.</span>
         <a href="{{ route('doctor.dashboard') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
         </a>
     </div>
 
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-clipboard2-pulse text-success me-2"></i>Consultation History</h5>
-            <span class="badge bg-success-subtle text-success border px-3 py-2">
-                {{ $consultations->total() }} Total Completed
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                <i class="bi bi-clipboard2-pulse"></i>
+                <span>Consultation History</span>
+            </h6>
+            <span class="badge bg-light sh-mono">
+                {{ $consultations->total() }} completed
             </span>
         </div>
         <div class="card-body p-0">
             @if($consultations->isEmpty())
                 <div class="text-center py-5">
-                    <i class="bi bi-clipboard2-check fs-1 text-muted d-block mb-3"></i>
-                    <h5 class="text-muted">No Completed Consultations Yet</h5>
-                    <p class="text-muted">Consultations appear here after you issue a prescription to a patient.</p>
+                    <h6 class="fw-medium mb-1">No Completed Consultations Yet</h6>
+                    <p class="text-muted mb-0" style="font-size: 0.875rem;">Consultations appear here after you issue a prescription to a patient.</p>
                 </div>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th>Ref #</th>
+                                <th class="ps-4">Ref</th>
                                 <th>Patient</th>
                                 <th>Appointment Date</th>
                                 <th>Fee</th>
                                 <th>Prescription</th>
-                                <th class="text-end">Actions</th>
+                                <th class="text-end pe-4">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($consultations as $apt)
                                 <tr>
-                                    <td>
-                                        <span class="badge bg-dark-subtle text-dark border font-monospace">
+                                    <td class="ps-4">
+                                        <span class="badge bg-light sh-mono">
                                             {{ $apt->appointment_number }}
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="bg-success-subtle text-success rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width:38px;height:38px">
-                                                <i class="bi bi-person-fill"></i>
-                                            </div>
-                                            <div>
-                                                <strong class="d-block">{{ $apt->patient?->user?->name ?? 'N/A' }}</strong>
-                                            </div>
-                                        </div>
+                                        <span class="fw-medium">{{ $apt->patient?->user?->name ?? 'N/A' }}</span>
                                     </td>
                                     <td>
-                                        <i class="bi bi-calendar3 text-success me-1"></i>
-                                        <strong>{{ $apt->appointment_date?->format('d M Y') ?? 'N/A' }}</strong>
+                                        <span class="fw-medium sh-figure">{{ $apt->appointment_date?->format('d M Y') ?? 'N/A' }}</span>
                                     </td>
                                     <td>
-                                        <span class="fw-bold text-success">৳{{ number_format($apt->consultation_fee, 2) }}</span>
+                                        <div class="fw-medium sh-figure">৳{{ number_format($apt->consultation_fee, 2) }}</div>
                                         @if($apt->payment_status === 'paid')
-                                            <span class="badge bg-success-subtle text-success border d-block mt-1">
-                                                <i class="bi bi-check-circle me-1"></i> Paid
-                                            </span>
+                                            <span class="badge bg-success-subtle mt-1">Paid</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if($apt->prescription)
-                                            <span class="badge bg-success-subtle text-success border">
-                                                <i class="bi bi-file-medical me-1"></i> {{ $apt->prescription->prescription_number }}
+                                            <span class="badge bg-success-subtle sh-mono">
+                                                {{ $apt->prescription->prescription_number }}
                                             </span>
                                         @else
-                                            <span class="badge bg-secondary-subtle text-muted border">No Prescription</span>
+                                            <span class="badge bg-secondary-subtle">No Prescription</span>
                                         @endif
                                     </td>
-                                    <td class="text-end">
+                                    <td class="text-end pe-4">
                                         @if($apt->prescription)
-                                            <a href="{{ route('doctor.prescriptions.show', $apt->prescription) }}" class="btn btn-outline-primary btn-sm">
-                                                <i class="bi bi-eye me-1"></i> View Rx
-                                            </a>
-                                            <a href="{{ route('doctor.prescriptions.pdf', $apt->prescription) }}" target="_blank" class="btn btn-outline-secondary btn-sm">
-                                                <i class="bi bi-file-pdf me-1"></i> PDF
-                                            </a>
+                                            <div class="d-flex gap-1 justify-content-end">
+                                                <a href="{{ route('doctor.prescriptions.show', $apt->prescription) }}" class="btn btn-outline-secondary btn-sm">
+                                                    View Rx
+                                                </a>
+                                                <a href="{{ route('doctor.prescriptions.pdf', $apt->prescription) }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                                                    PDF
+                                                </a>
+                                            </div>
                                         @endif
                                     </td>
                                 </tr>
@@ -94,9 +88,11 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="p-3">
-                    {{ $consultations->links() }}
-                </div>
+                @if($consultations->hasPages())
+                    <div class="px-4 py-3 border-top" style="border-color: var(--sh-border) !important;">
+                        {{ $consultations->links() }}
+                    </div>
+                @endif
             @endif
         </div>
     </div>

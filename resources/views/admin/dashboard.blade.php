@@ -7,59 +7,43 @@
     <!-- Statistics Section -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card stat-card bg-white shadow-sm p-3 border-start border-primary border-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <span class="text-muted small text-uppercase">Total Doctors</span>
-                        <h3 class="fw-bold mb-0 mt-1">{{ $stats['total_doctors'] ?? 0 }}</h3>
-                    </div>
-                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
-                        <i class="bi bi-person-badge-fill fs-4"></i>
-                    </div>
-                </div>
+            <div class="card stat-card p-4 h-100">
+                <div class="sh-stat-label">Total doctors</div>
+                <div class="sh-stat-value mt-2">{{ $stats['total_doctors'] ?? 0 }}</div>
+                <div class="sh-stat-meta">Registered practitioners</div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card stat-card bg-white shadow-sm p-3 border-start border-warning border-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <span class="text-muted small text-uppercase">Pending Approvals</span>
-                        <h3 class="fw-bold mb-0 mt-1">{{ $stats['pending_approvals'] ?? 0 }}</h3>
-                    </div>
-                    <div class="bg-warning bg-opacity-10 p-3 rounded-circle text-warning">
-                        <i class="bi bi-hourglass-split fs-4"></i>
-                    </div>
+            <div class="card stat-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="sh-stat-label">Pending approvals</span>
+                    @if(($stats['pending_approvals'] ?? 0) > 0)
+                        <span class="sh-status-dot sh-status-dot-warning" title="Needs review"></span>
+                    @endif
                 </div>
+                <div class="sh-stat-value mt-2">{{ $stats['pending_approvals'] ?? 0 }}</div>
+                <div class="sh-stat-meta">Awaiting verification</div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card stat-card bg-white shadow-sm p-3 border-start border-success border-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <span class="text-muted small text-uppercase">Total Patients</span>
-                        <h3 class="fw-bold mb-0 mt-1">{{ $stats['total_patients'] ?? 0 }}</h3>
-                    </div>
-                    <div class="bg-success bg-opacity-10 p-3 rounded-circle text-success">
-                        <i class="bi bi-people-fill fs-4"></i>
-                    </div>
-                </div>
+            <div class="card stat-card p-4 h-100">
+                <div class="sh-stat-label">Total patients</div>
+                <div class="sh-stat-value mt-2">{{ $stats['total_patients'] ?? 0 }}</div>
+                <div class="sh-stat-meta">Active patient accounts</div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <a href="{{ route('admin.reports.revenue') }}" class="text-decoration-none">
-                <div class="card stat-card bg-white shadow-sm p-3 border-start border-info border-4 hover-shadow">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <span class="text-muted small text-uppercase">Total Revenue</span>
-                            <h3 class="fw-bold mb-0 mt-1 text-dark">৳{{ number_format($stats['total_revenue'] ?? 0, 2) }}</h3>
-                        </div>
-                        <div class="bg-info bg-opacity-10 p-3 rounded-circle text-info">
-                            <i class="bi bi-currency-dollar fs-4"></i>
-                        </div>
+            <a href="{{ route('admin.reports.revenue') }}" class="text-decoration-none d-block h-100">
+                <div class="card stat-card p-4 h-100">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="sh-stat-label">Total revenue</span>
+                        <i class="bi bi-arrow-up-right text-muted" style="font-size: 0.875rem;"></i>
                     </div>
+                    <div class="sh-stat-value mt-2" style="color: var(--sh-accent);">৳{{ number_format($stats['total_revenue'] ?? 0, 2) }}</div>
+                    <div class="sh-stat-meta">View financial ledger</div>
                 </div>
             </a>
         </div>
@@ -69,68 +53,70 @@
     <div class="row g-4 mb-4">
         <!-- Recent Appointments Monitor (LEFT) -->
         <div class="col-lg-7">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0 fw-bold"><i class="bi bi-calendar-event me-2 text-primary"></i>Recent Appointments Monitor</h6>
-                    <a href="{{ route('admin.appointments.index') }}" class="btn btn-outline-primary btn-sm">
-                        <i class="bi bi-clock-history me-1"></i> View History
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>Recent Appointments Monitor</span>
+                    </h6>
+                    <a href="{{ route('admin.appointments.index') }}" class="btn btn-outline-secondary btn-sm">
+                        View History
                     </a>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
-                                    <th class="ps-3">Patient</th>
+                                    <th class="ps-4">Patient</th>
                                     <th>Doctor</th>
                                     <th>Date & Time</th>
                                     <th>Status</th>
-                                    <th class="text-end pe-3">Fee & Payment</th>
+                                    <th class="text-end pe-4">Fee & Payment</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($recentAppointments as $apt)
                                     <tr>
-                                        <td class="ps-3">
-                                            <a href="{{ route('admin.appointments.show', $apt) }}" class="fw-semibold text-dark text-decoration-none hover-primary">
+                                        <td class="ps-4">
+                                            <a href="{{ route('admin.appointments.show', $apt) }}" class="fw-medium text-decoration-none" style="color: var(--sh-text);">
                                                 {{ $apt->patient?->user?->name ?? 'Patient' }}
                                             </a>
-                                            <div class="small text-muted">{{ $apt->patient?->user?->email }}</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">{{ $apt->patient?->user?->email }}</div>
                                         </td>
                                         <td>
-                                            <div class="fw-semibold text-dark">{{ \Illuminate\Support\Str::startsWith($apt->doctor?->user?->name, 'Dr.') ? $apt->doctor?->user?->name : 'Dr. '.$apt->doctor?->user?->name }}</div>
-                                            <small class="text-muted">{{ $apt->doctor?->department?->name ?? 'Specialist' }}</small>
+                                            <div class="fw-medium">{{ \Illuminate\Support\Str::startsWith($apt->doctor?->user?->name, 'Dr.') ? $apt->doctor?->user?->name : 'Dr. '.$apt->doctor?->user?->name }}</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">{{ $apt->doctor?->department?->name ?? 'Specialist' }}</div>
                                         </td>
                                         <td>
-                                            <div class="fw-semibold text-dark"><i class="bi bi-calendar-event me-1 text-primary"></i>{{ $apt->appointment_date ? \Carbon\Carbon::parse($apt->appointment_date)->format('d M Y') : '' }}</div>
-                                            <small class="text-muted">{{ $apt->slot?->start_time ? \Carbon\Carbon::parse($apt->slot->start_time)->format('h:i A') : 'Scheduled' }}</small>
+                                            <div class="fw-medium sh-figure">{{ $apt->appointment_date ? \Carbon\Carbon::parse($apt->appointment_date)->format('d M Y') : '' }}</div>
+                                            <div class="text-muted sh-mono" style="font-size: 0.75rem;">{{ $apt->slot?->start_time ? \Carbon\Carbon::parse($apt->slot->start_time)->format('h:i A') : 'Scheduled' }}</div>
                                         </td>
                                         <td>
                                             @if($apt->status === 'completed')
-                                                <span class="badge bg-info-subtle text-info border">Completed</span>
+                                                <span class="badge bg-info-subtle">Completed</span>
                                             @elseif($apt->status === 'confirmed')
-                                                <span class="badge bg-success-subtle text-success border">Confirmed</span>
+                                                <span class="badge bg-success-subtle">Confirmed</span>
                                             @elseif($apt->status === 'cancelled')
-                                                <span class="badge bg-danger-subtle text-danger border">Cancelled</span>
+                                                <span class="badge bg-danger-subtle">Cancelled</span>
                                             @else
-                                                <span class="badge bg-warning-subtle text-dark border">Pending</span>
+                                                <span class="badge bg-warning-subtle">Pending</span>
                                             @endif
                                         </td>
-                                        <td class="text-end pe-3">
-                                            <span class="fw-bold text-dark">৳{{ number_format($apt->consultation_fee, 2) }}</span>
+                                        <td class="text-end pe-4">
+                                            <div class="fw-medium sh-figure">৳{{ number_format($apt->consultation_fee, 2) }}</div>
                                             @if($apt->payment_status === 'paid')
-                                                <span class="badge bg-success-subtle text-success border ms-1"><i class="bi bi-check-circle me-1"></i> Paid</span>
+                                                <span class="badge bg-success-subtle mt-1">Paid</span>
                                             @elseif($apt->payment_status === 'refunded')
-                                                <span class="badge bg-info-subtle text-info border ms-1"><i class="bi bi-arrow-counterclockwise me-1"></i> Refunded</span>
+                                                <span class="badge bg-info-subtle mt-1">Refunded</span>
                                             @else
-                                                <span class="badge bg-warning-subtle text-dark border ms-1"><i class="bi bi-hourglass-split me-1"></i> Unpaid</span>
+                                                <span class="badge bg-warning-subtle mt-1">Unpaid</span>
                                             @endif
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center text-muted py-4">
-                                            <i class="bi bi-calendar-x fs-3 d-block mb-1"></i>
+                                        <td colspan="5" class="text-center text-muted py-5">
                                             No recent appointments logged yet.
                                         </td>
                                     </tr>
@@ -144,40 +130,42 @@
 
         <!-- Pending Doctor Approvals (RIGHT) -->
         <div class="col-lg-5">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0 fw-bold"><i class="bi bi-person-check me-2 text-warning"></i>Doctor Approval Queue</h6>
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                        <i class="bi bi-person-check"></i>
+                        <span>Doctor Approval Queue</span>
+                    </h6>
                     <a href="{{ route('admin.doctors.index') }}" class="btn btn-outline-secondary btn-sm">Manage All</a>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
-                                    <th class="ps-3">Doctor Name</th>
+                                    <th class="ps-4">Doctor</th>
                                     <th>Qualification</th>
-                                    <th class="text-end pe-3">Action</th>
+                                    <th class="text-end pe-4">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($pendingDoctors as $doc)
                                     <tr>
-                                        <td class="ps-3">
-                                            <strong class="text-dark">{{ $doc->user?->name }}</strong><br>
-                                            <small class="text-muted">{{ $doc->user?->email }}</small>
+                                        <td class="ps-4">
+                                            <div class="fw-medium">{{ $doc->user?->name }}</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">{{ $doc->user?->email }}</div>
                                         </td>
-                                        <td><span class="badge bg-light text-dark border">{{ $doc->qualification ?? 'MBBS' }}</span></td>
-                                        <td class="text-end pe-3">
-                                            <a href="{{ route('admin.doctors.edit', $doc) }}" class="btn btn-primary btn-sm px-3">
+                                        <td><span class="badge bg-light">{{ $doc->qualification ?? 'MBBS' }}</span></td>
+                                        <td class="text-end pe-4">
+                                            <a href="{{ route('admin.doctors.edit', $doc) }}" class="btn btn-primary btn-sm">
                                                 Review & Assign
                                             </a>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="text-center text-muted py-4">
-                                            <i class="bi bi-check-circle text-success fs-3 d-block mb-1"></i>
-                                            All doctor profiles reviewed & active.
+                                        <td colspan="3" class="text-center text-muted py-5">
+                                            All doctor profiles reviewed and active.
                                         </td>
                                     </tr>
                                 @endforelse

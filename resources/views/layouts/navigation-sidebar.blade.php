@@ -9,30 +9,33 @@
 @if($isAdmin)
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
         </a>
     </li>
 
     {{-- Departments & Specializations Dropdown --}}
     <li class="nav-item">
-        <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs('admin.departments.*') || request()->routeIs('admin.specializations.*') ? 'active' : '' }}" 
-           href="#departmentsSubmenu" 
-           data-bs-toggle="collapse" 
+        <a class="nav-link justify-content-between {{ request()->routeIs('admin.departments.*') || request()->routeIs('admin.specializations.*') ? 'active' : '' }}"
+           href="#departmentsSubmenu"
+           data-bs-toggle="collapse"
            role="button"
            aria-expanded="{{ request()->routeIs('admin.departments.*') || request()->routeIs('admin.specializations.*') ? 'true' : 'false' }}">
-            <span><i class="bi bi-hospital me-2"></i> Departments</span>
-            <i class="bi bi-chevron-down small"></i>
+            <span class="d-flex align-items-center gap-2"><i class="bi bi-hospital"></i><span>Departments</span></span>
+            <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
         </a>
         <div class="collapse {{ request()->routeIs('admin.departments.*') || request()->routeIs('admin.specializations.*') ? 'show' : '' }}" id="departmentsSubmenu">
-            <ul class="nav flex-column ms-3 mt-1">
+            <ul class="nav flex-column sh-submenu">
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('admin.departments.*') ? 'active' : '' }}" href="{{ route('admin.departments.index') }}">
-                        <i class="bi bi-list-task me-2"></i> All Departments
+                    <a class="nav-link {{ request()->routeIs('admin.departments.*') ? 'active' : '' }}" href="{{ route('admin.departments.index') }}">
+                        <i class="bi bi-list-task"></i>
+                        <span>All Departments</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('admin.specializations.*') ? 'active' : '' }}" href="{{ route('admin.specializations.index') }}">
-                        <i class="bi bi-patch-check me-2"></i> Specializations
+                    <a class="nav-link {{ request()->routeIs('admin.specializations.*') ? 'active' : '' }}" href="{{ route('admin.specializations.index') }}">
+                        <i class="bi bi-patch-check"></i>
+                        <span>Specializations</span>
                     </a>
                 </li>
             </ul>
@@ -41,55 +44,63 @@
 
     {{-- Doctors Dropdown --}}
     <li class="nav-item">
-        <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs('admin.doctors.*') || request()->routeIs('doctor.schedules.*') ? 'active' : '' }}" 
-           href="#doctorsSubmenu" 
-           data-bs-toggle="collapse" 
+        <a class="nav-link justify-content-between {{ request()->routeIs('admin.doctors.*') || request()->routeIs('doctor.schedules.*') ? 'active' : '' }}"
+           href="#doctorsSubmenu"
+           data-bs-toggle="collapse"
            role="button"
            aria-expanded="{{ request()->routeIs('admin.doctors.*') || request()->routeIs('doctor.schedules.*') ? 'true' : 'false' }}">
-            <span><i class="bi bi-person-badge me-2"></i> Doctors</span>
-            <i class="bi bi-chevron-down small"></i>
+            <span class="d-flex align-items-center gap-2"><i class="bi bi-person-badge"></i><span>Doctors</span></span>
+            <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
         </a>
         <div class="collapse {{ request()->routeIs('admin.doctors.*') || request()->routeIs('doctor.schedules.*') ? 'show' : '' }}" id="doctorsSubmenu">
-            <ul class="nav flex-column ms-3 mt-1">
+            <ul class="nav flex-column sh-submenu">
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}" href="{{ route('admin.doctors.index') }}">
-                        <i class="bi bi-people me-2"></i> All Doctors
+                    <a class="nav-link {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}" href="{{ route('admin.doctors.index') }}">
+                        <i class="bi bi-people"></i>
+                        <span>All Doctors</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('doctor.schedules.*') ? 'active' : '' }}" href="{{ route('doctor.schedules.index') }}">
-                        <i class="bi bi-calendar-range me-2"></i> Doctor Schedules
+                    <a class="nav-link {{ request()->routeIs('doctor.schedules.*') ? 'active' : '' }}" href="{{ route('doctor.schedules.index') }}">
+                        <i class="bi bi-calendar-range"></i>
+                        <span>Doctor Schedules</span>
                     </a>
                 </li>
             </ul>
         </div>
     </li>
 
+    <li class="sh-sidebar-section-label">Operations</li>
+
     {{-- Appointment History --}}
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.appointments.*') ? 'active' : '' }}" href="{{ route('admin.appointments.index') }}">
-            <i class="bi bi-clock-history me-2"></i> Appointment History
+            <i class="bi bi-clock-history"></i>
+            <span>Appointment History</span>
         </a>
     </li>
 
     {{-- Revenue Reports --}}
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.reports.revenue') ? 'active' : '' }}" href="{{ route('admin.reports.revenue') }}">
-            <i class="bi bi-graph-up-arrow me-2"></i> Revenue Reports
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Revenue Reports</span>
         </a>
     </li>
 
     {{-- Activity Logs --}}
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.activity-logs.*') ? 'active' : '' }}" href="{{ route('admin.activity-logs.index') }}">
-            <i class="bi bi-journal-text me-2"></i> Activity Logs
+            <i class="bi bi-journal-text"></i>
+            <span>Activity Logs</span>
         </a>
     </li>
 
     {{-- System Settings --}}
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
-            <i class="bi bi-gear me-2"></i> System Settings
+            <i class="bi bi-gear"></i>
+            <span>System Settings</span>
         </a>
     </li>
 @endif
@@ -98,22 +109,26 @@
 @if($isDoctor)
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('doctor.dashboard') ? 'active' : '' }}" href="{{ route('doctor.dashboard') }}">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('doctor.schedules.*') ? 'active' : '' }}" href="{{ route('doctor.schedules.index') }}">
-            <i class="bi bi-calendar-range"></i> Schedules & Availability
+            <i class="bi bi-calendar-range"></i>
+            <span>Schedules & Availability</span>
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('doctor.consultations.completed') ? 'active' : '' }}" href="{{ route('doctor.consultations.completed') }}">
-            <i class="bi bi-check-all"></i> Completed Consultations
+            <i class="bi bi-check2-all"></i>
+            <span>Completed Consultations</span>
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('chat.*') ? 'active' : '' }}" href="{{ route('chat.index') }}">
-            <i class="bi bi-chat-dots me-2"></i> Messages & Chat
+            <i class="bi bi-chat-dots"></i>
+            <span>Messages & Chat</span>
         </a>
     </li>
 @endif
@@ -122,35 +137,39 @@
 @if($isPatient)
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('patient.dashboard') ? 'active' : '' }}" href="{{ route('patient.dashboard') }}">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('patient.doctors.*') || request()->routeIs('patient.appointments.create') ? 'active' : '' }}" href="{{ route('patient.doctors.search') }}">
-            <i class="bi bi-person-lines-fill me-2"></i> Find Doctor
+            <i class="bi bi-search"></i>
+            <span>Find Doctor</span>
         </a>
     </li>
     <li class="nav-item">
-        <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs('patient.appointments.*') ? 'active' : '' }}"
+        <a class="nav-link justify-content-between {{ request()->routeIs('patient.appointments.*') ? 'active' : '' }}"
            href="#appointmentsSubmenu"
            data-bs-toggle="collapse"
            role="button"
            aria-expanded="{{ request()->routeIs('patient.appointments.*') ? 'true' : 'false' }}">
-            <span><i class="bi bi-calendar2-check me-2"></i> My Appointments</span>
-            <i class="bi bi-chevron-down small"></i>
+            <span class="d-flex align-items-center gap-2"><i class="bi bi-calendar2-check"></i><span>My Appointments</span></span>
+            <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
         </a>
         <div class="collapse {{ request()->routeIs('patient.appointments.*') ? 'show' : '' }}" id="appointmentsSubmenu">
-            <ul class="nav flex-column ms-3 mt-1">
+            <ul class="nav flex-column sh-submenu">
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('patient.appointments.index') && request('type', 'booked') === 'booked' ? 'active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('patient.appointments.index') && request('type', 'booked') === 'booked' ? 'active' : '' }}"
                        href="{{ route('patient.appointments.index', ['type' => 'booked']) }}">
-                        <i class="bi bi-hourglass-split me-2"></i> Booked Appointments
+                        <i class="bi bi-hourglass-split"></i>
+                        <span>Booked Appointments</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link py-1.5 px-3 {{ request()->routeIs('patient.appointments.index') && request('type') === 'completed' ? 'active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('patient.appointments.index') && request('type') === 'completed' ? 'active' : '' }}"
                        href="{{ route('patient.appointments.index', ['type' => 'completed']) }}">
-                        <i class="bi bi-check-all me-2"></i> Completed Appointments
+                        <i class="bi bi-check2-all"></i>
+                        <span>Completed Appointments</span>
                     </a>
                 </li>
             </ul>
@@ -158,12 +177,14 @@
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('patient.prescriptions.*') ? 'active' : '' }}" href="{{ route('patient.prescriptions.index') }}">
-            <i class="bi bi-file-medical me-2"></i> My Prescriptions
+            <i class="bi bi-file-medical"></i>
+            <span>My Prescriptions</span>
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('chat.*') ? 'active' : '' }}" href="{{ route('chat.index') }}">
-            <i class="bi bi-chat-dots me-2"></i> Messages & Chat
+            <i class="bi bi-chat-dots"></i>
+            <span>Messages & Chat</span>
         </a>
     </li>
 @endif

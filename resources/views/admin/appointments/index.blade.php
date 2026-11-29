@@ -6,71 +6,69 @@
 @section('content')
 <div class="container-fluid px-0">
 
-    {{-- Filter Pills & Quick Stats --}}
-    <div class="row g-3 mb-4">
-        <div class="col-12">
-            <div class="card shadow-sm border-0">
-                <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="{{ route('admin.appointments.index') }}"
-                           class="btn btn-sm {{ empty($status) ? 'btn-primary' : 'btn-outline-secondary' }}">
-                            All <span class="badge bg-white text-dark ms-1">{{ $stats['total'] }}</span>
-                        </a>
-                        <a href="{{ route('admin.appointments.index', ['status' => 'pending']) }}"
-                           class="btn btn-sm {{ $status === 'pending' ? 'btn-warning text-dark' : 'btn-outline-warning text-dark' }}">
-                            Pending <span class="badge bg-warning-subtle text-dark ms-1">{{ $stats['pending'] }}</span>
-                        </a>
-                        <a href="{{ route('admin.appointments.index', ['status' => 'confirmed']) }}"
-                           class="btn btn-sm {{ $status === 'confirmed' ? 'btn-success' : 'btn-outline-success' }}">
-                            Confirmed <span class="badge bg-success-subtle text-success ms-1">{{ $stats['confirmed'] }}</span>
-                        </a>
-                        <a href="{{ route('admin.appointments.index', ['status' => 'completed']) }}"
-                           class="btn btn-sm {{ $status === 'completed' ? 'btn-info text-white' : 'btn-outline-info' }}">
-                            Completed <span class="badge bg-info-subtle text-info ms-1">{{ $stats['completed'] }}</span>
-                        </a>
-                        <a href="{{ route('admin.appointments.index', ['status' => 'cancelled']) }}"
-                           class="btn btn-sm {{ $status === 'cancelled' ? 'btn-danger' : 'btn-outline-danger' }}">
-                            Cancelled <span class="badge bg-danger-subtle text-danger ms-1">{{ $stats['cancelled'] }}</span>
-                        </a>
-                    </div>
-
-                    {{-- Search Form --}}
-                    <form method="GET" action="{{ route('admin.appointments.index') }}" class="d-flex gap-2 ms-auto">
-                        @if(!empty($status))
-                            <input type="hidden" name="status" value="{{ $status }}">
-                        @endif
-                        <div class="input-group input-group-sm" style="max-width: 280px;">
-                            <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search ref, patient, doctor...">
-                            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
-                        </div>
-                        @if(!empty($search))
-                            <a href="{{ route('admin.appointments.index', array_filter(['status' => $status])) }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                        @endif
-                    </form>
-                </div>
+    {{-- Filter Controls --}}
+    <div class="card mb-4">
+        <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.appointments.index') }}"
+                   class="btn btn-sm {{ empty($status) ? 'btn-primary' : 'btn-outline-secondary' }}">
+                    All <span class="ms-1 sh-mono opacity-75">{{ $stats['total'] }}</span>
+                </a>
+                <a href="{{ route('admin.appointments.index', ['status' => 'pending']) }}"
+                   class="btn btn-sm {{ $status === 'pending' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                    Pending <span class="ms-1 sh-mono opacity-75">{{ $stats['pending'] }}</span>
+                </a>
+                <a href="{{ route('admin.appointments.index', ['status' => 'confirmed']) }}"
+                   class="btn btn-sm {{ $status === 'confirmed' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                    Confirmed <span class="ms-1 sh-mono opacity-75">{{ $stats['confirmed'] }}</span>
+                </a>
+                <a href="{{ route('admin.appointments.index', ['status' => 'completed']) }}"
+                   class="btn btn-sm {{ $status === 'completed' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                    Completed <span class="ms-1 sh-mono opacity-75">{{ $stats['completed'] }}</span>
+                </a>
+                <a href="{{ route('admin.appointments.index', ['status' => 'cancelled']) }}"
+                   class="btn btn-sm {{ $status === 'cancelled' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                    Cancelled <span class="ms-1 sh-mono opacity-75">{{ $stats['cancelled'] }}</span>
+                </a>
             </div>
+
+            {{-- Search Form --}}
+            <form method="GET" action="{{ route('admin.appointments.index') }}" class="d-flex gap-2 ms-auto">
+                @if(!empty($status))
+                    <input type="hidden" name="status" value="{{ $status }}">
+                @endif
+                <div class="input-group input-group-sm" style="max-width: 260px;">
+                    <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search ref, patient, doctor">
+                    <button class="btn btn-outline-secondary" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+                </div>
+                @if(!empty($search))
+                    <a href="{{ route('admin.appointments.index', array_filter(['status' => $status])) }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                @endif
+            </form>
         </div>
     </div>
 
     {{-- Main Table Card --}}
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2 text-primary"></i>All System Appointments</h5>
-            <small class="text-muted">Showing {{ $appointments->firstItem() ?? 0 }} - {{ $appointments->lastItem() ?? 0 }} of {{ $appointments->total() }} appointments</small>
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history"></i>
+                <span>All System Appointments</span>
+            </h6>
+            <span class="text-muted sh-mono" style="font-size: 0.75rem;">Showing {{ $appointments->firstItem() ?? 0 }}–{{ $appointments->lastItem() ?? 0 }} of {{ $appointments->total() }}</span>
         </div>
         <div class="card-body p-0">
             @if($appointments->isEmpty())
                 <div class="text-center py-5">
-                    <i class="bi bi-calendar-x text-muted display-4"></i>
-                    <h5 class="mt-3 fw-semibold text-secondary">No Appointments Found</h5>
-                    <p class="text-muted mb-0">No appointment records match the selected criteria.</p>
+                    <h6 class="fw-medium mb-1">No Appointments Found</h6>
+                    <p class="text-muted mb-0" style="font-size: 0.875rem;">No appointment records match the selected criteria.</p>
                 </div>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light border-bottom">
+                        <thead>
                             <tr>
-                                <th class="ps-4">Reference #</th>
+                                <th class="ps-4">Reference</th>
                                 <th>Patient</th>
                                 <th>Doctor</th>
                                 <th>Date & Time</th>
@@ -83,67 +81,54 @@
                             @foreach($appointments as $apt)
                                 <tr>
                                     <td class="ps-4">
-                                        <span class="badge bg-dark-subtle text-dark border font-monospace fw-semibold">
+                                        <span class="badge bg-light sh-mono">
                                             {{ $apt->appointment_number }}
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px">
-                                                <i class="bi bi-person-fill"></i>
-                                            </div>
-                                            <div>
-                                                <div class="fw-semibold text-dark">{{ $apt->patient?->user?->name ?? 'N/A' }}</div>
-                                                <small class="text-muted">{{ $apt->patient?->user?->email }}</small>
-                                            </div>
-                                        </div>
+                                        <div class="fw-medium">{{ $apt->patient?->user?->name ?? 'N/A' }}</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">{{ $apt->patient?->user?->email }}</div>
                                     </td>
                                     <td>
-                                        <div class="fw-semibold text-dark">
+                                        <div class="fw-medium">
                                             {{ \Illuminate\Support\Str::startsWith($apt->doctor?->user?->name, 'Dr.') ? $apt->doctor?->user?->name : 'Dr. '.$apt->doctor?->user?->name }}
                                         </div>
-                                        <small class="text-muted">{{ $apt->doctor?->department?->name ?? 'General Medical' }}</small>
+                                        <div class="text-muted" style="font-size: 0.75rem;">{{ $apt->doctor?->department?->name ?? 'General Medical' }}</div>
                                     </td>
                                     <td>
-                                        <div class="fw-semibold text-dark">
-                                            <i class="bi bi-calendar3 text-primary me-1"></i>
+                                        <div class="fw-medium sh-figure">
                                             {{ $apt->appointment_date?->format('d M Y') ?? 'N/A' }}
                                         </div>
                                         @if($apt->slot)
-                                            <small class="text-muted">
-                                                <i class="bi bi-clock me-1"></i>
+                                            <div class="text-muted sh-mono" style="font-size: 0.75rem;">
                                                 {{ \Carbon\Carbon::parse($apt->slot->start_time)->format('h:i A') }}
-                                                &ndash;
+                                                –
                                                 {{ \Carbon\Carbon::parse($apt->slot->end_time)->format('h:i A') }}
-                                            </small>
+                                            </div>
                                         @endif
                                     </td>
                                     <td>
-                                        <div class="fw-bold text-dark">৳{{ number_format($apt->consultation_fee, 2) }}</div>
+                                        <div class="fw-medium sh-figure">৳{{ number_format($apt->consultation_fee, 2) }}</div>
                                         @if($apt->payment_status === 'paid')
-                                            <span class="badge bg-success-subtle text-success border">
-                                                <i class="bi bi-check-circle me-1"></i> Paid
-                                            </span>
+                                            <span class="badge bg-success-subtle mt-1">Paid</span>
                                         @else
-                                            <span class="badge bg-warning-subtle text-dark border">
-                                                <i class="bi bi-hourglass-split me-1"></i> Unpaid
-                                            </span>
+                                            <span class="badge bg-warning-subtle mt-1">Unpaid</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if($apt->status === 'confirmed')
-                                            <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Confirmed</span>
+                                            <span class="badge bg-success-subtle">Confirmed</span>
                                         @elseif($apt->status === 'completed')
-                                            <span class="badge bg-info"><i class="bi bi-check-all me-1"></i> Completed</span>
+                                            <span class="badge bg-info-subtle">Completed</span>
                                         @elseif($apt->status === 'cancelled')
-                                            <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Cancelled</span>
+                                            <span class="badge bg-danger-subtle">Cancelled</span>
                                         @else
-                                            <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                            <span class="badge bg-warning-subtle">Pending</span>
                                         @endif
                                     </td>
                                     <td class="text-end pe-4">
-                                        <a href="{{ route('admin.appointments.show', $apt) }}" class="btn btn-outline-primary btn-sm px-3">
-                                            <i class="bi bi-eye me-1"></i> View Details
+                                        <a href="{{ route('admin.appointments.show', $apt) }}" class="btn btn-outline-secondary btn-sm">
+                                            View Details
                                         </a>
                                     </td>
                                 </tr>
@@ -152,7 +137,7 @@
                     </table>
                 </div>
                 @if($appointments->hasPages())
-                    <div class="px-4 py-3 border-top">
+                    <div class="px-4 py-3 border-top" style="border-color: var(--sh-border) !important;">
                         {{ $appointments->links() }}
                     </div>
                 @endif

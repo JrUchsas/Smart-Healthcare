@@ -7,166 +7,90 @@
 
     <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Smart Healthcare') }}</title>
 
-    <!-- Google Fonts & Bootstrap 5 CSS -->
+    <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
-
-    <style>
-        :root {
-            --sidebar-bg: #1e293b;
-            --sidebar-hover: #334155;
-            --sidebar-color: #94a3b8;
-            --body-bg: #f4f6f9;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--body-bg);
-            overflow-x: hidden;
-        }
-
-        /* Sidebar Styling */
-        .sidebar {
-            background-color: var(--sidebar-bg);
-            transition: all 0.3s ease;
-        }
-        @media (min-width: 768px) {
-            .sidebar {
-                min-height: 100vh;
-                position: sticky;
-                top: 0;
-                height: 100vh;
-                overflow-y: auto;
-            }
-        }
-        .sidebar .nav-link {
-            color: var(--sidebar-color);
-            padding: 0.75rem 1.25rem;
-            font-weight: 500;
-            border-radius: 0.375rem;
-            margin-bottom: 0.25rem;
-            display: flex;
-            align-items: center;
-        }
-        .sidebar .nav-link:hover, .sidebar .nav-link.active {
-            color: #ffffff;
-            background-color: var(--sidebar-hover);
-        }
-        .sidebar .nav-link i {
-            margin-right: 0.75rem;
-            font-size: 1.1rem;
-        }
-        .navbar-brand-title {
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        /* Responsive Stat Cards & Layout */
-        .stat-card {
-            border: none;
-            border-radius: 0.75rem;
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-        }
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
-        }
-        .card {
-            border-radius: 0.75rem;
-        }
-        .card-header {
-            min-height: 56px;
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 767.98px) {
-            .sidebar {
-                position: fixed;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                z-index: 1045;
-                width: 280px;
-                transform: translateX(-100%);
-            }
-            .sidebar.show {
-                transform: translateX(0);
-                box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
-            }
-            .mobile-overlay {
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, 0.5);
-                z-index: 1040;
-                backdrop-filter: blur(2px);
-                display: none;
-            }
-            .mobile-overlay.show {
-                display: block;
-            }
-            .main-content {
-                padding: 1rem !important;
-            }
-        }
-    </style>
+    <link href="{{ asset('css/clinical.css') }}" rel="stylesheet">
 
     @stack('styles')
 </head>
 <body>
     <div class="mobile-overlay" id="mobileOverlay"></div>
 
-    <div class="container-fluid px-0">
-        <div class="row g-0">
-            <!-- Sidebar Navigation -->
-            <nav class="col-md-3 col-lg-2 sidebar p-4" id="sidebarMenu">
-                <div class="d-flex align-items-center justify-content-between mb-4 px-2 text-white">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-heart-pulse-fill text-danger fs-3 me-2"></i>
-                        <span class="fs-5 navbar-brand-title">Smart Health</span>
-                    </div>
-                    <button class="btn btn-sm btn-outline-light d-md-none border-0" id="closeSidebarBtn">
-                        <i class="bi bi-x-lg fs-5"></i>
-                    </button>
-                </div>
-                <hr class="text-secondary mb-4">
-                <ul class="nav flex-column">
-                    @include('layouts.navigation-sidebar')
-                </ul>
-            </nav>
+    <div class="d-flex min-vh-100">
+        <!-- Sidebar Navigation -->
+        <nav class="sh-sidebar p-3 d-flex flex-column" id="sidebarMenu" aria-label="Primary navigation">
+            <div class="d-flex align-items-center justify-content-between px-2 py-2 mb-3">
+                <a href="{{ url('/dashboard') }}" class="sh-sidebar-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect width="24" height="24" rx="6" fill="#0f766e" />
+                        <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Smart Healthcare</span>
+                </a>
+                <button class="btn btn-sm btn-outline-secondary d-md-none" id="closeSidebarBtn" type="button" aria-label="Close navigation">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
 
-            <!-- Main Content Area -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 main-content p-3 p-md-4">
-                <!-- Mobile Navigation Bar (Visible only on mobile <768px) -->
-                <div class="d-flex d-md-none align-items-center justify-content-between mb-3 bg-slate p-3 rounded-3 shadow-sm" style="background-color: #1e293b;">
-                    <div class="d-flex align-items-center text-white">
-                        <i class="bi bi-heart-pulse-fill text-danger fs-4 me-2"></i>
-                        <span class="fw-bold fs-6">Smart Health</span>
-                    </div>
-                    <button class="btn btn-primary btn-sm px-3 py-1 fw-semibold d-flex align-items-center" id="toggleSidebarBtn">
-                        <i class="bi bi-list fs-5 me-1"></i> Menu
+            <div class="sh-sidebar-section-label mt-1">Workspace</div>
+            <ul class="nav flex-column flex-grow-1">
+                @include('layouts.navigation-sidebar')
+            </ul>
+
+            <div class="mt-auto pt-3 border-top" style="border-color: var(--sh-border) !important;">
+                <div class="px-2 py-1 d-flex align-items-center gap-2 text-muted" style="font-size: 0.75rem;">
+                    <span class="sh-status-dot sh-status-dot-positive"></span>
+                    <span class="text-capitalize">{{ auth()->user()->user_type ?? 'Member' }} portal</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="sh-main">
+            <div class="sh-main-inner">
+                <!-- Mobile Navigation Bar -->
+                <div class="d-flex d-md-none align-items-center justify-content-between mb-3 px-3 py-2 bg-white border rounded-3">
+                    <a href="{{ url('/dashboard') }}" class="sh-sidebar-brand">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect width="24" height="24" rx="6" fill="#0f766e" />
+                            <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span>Smart Healthcare</span>
+                    </a>
+                    <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" id="toggleSidebarBtn" type="button">
+                        <i class="bi bi-list"></i>
+                        <span>Menu</span>
                     </button>
                 </div>
 
                 <!-- Top Header Navbar -->
-                <header class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
-                    <div>
-                        <h4 class="mb-0 fw-bold text-dark">@yield('page_title', 'Dashboard')</h4>
-                        <small class="text-muted d-none d-sm-inline">Welcome back, {{ auth()->user()->name }}</small>
+                <header class="sh-topbar d-flex justify-content-between align-items-center gap-3">
+                    <div class="min-w-0">
+                        <h4 class="mb-0 fw-semibold" style="font-size: 1.375rem; letter-spacing: -0.015em;">@yield('page_title', 'Dashboard')</h4>
+                        <div class="text-muted d-none d-sm-block" style="font-size: 0.8125rem; margin-top: 2px;">
+                            {{ now()->format('l, d M Y') }}
+                        </div>
                     </div>
 
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
                         @if(!auth()->user()->hasRole('Admin') && auth()->user()->user_type !== 'admin')
                             @php
                                 $unreadNotificationsCount = \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count();
                             @endphp
-                            <a href="{{ route('notifications.index') }}" class="btn btn-white bg-white border position-relative shadow-sm py-2 px-3" title="View Notifications">
-                                <i class="bi bi-bell fs-5 text-secondary"></i>
+                            <a href="{{ route('notifications.index') }}"
+                               class="btn btn-outline-secondary position-relative d-inline-flex align-items-center justify-content-center"
+                               style="width: 36px; height: 36px; padding: 0;"
+                               title="View Notifications"
+                               aria-label="View Notifications">
+                                <i class="bi bi-bell" style="font-size: 1rem;"></i>
                                 @if($unreadNotificationsCount > 0)
-                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger sh-mono" style="font-size: 0.65rem;">
                                         {{ $unreadNotificationsCount }}
                                     </span>
                                 @endif
@@ -174,43 +98,60 @@
                         @endif
 
                         <div class="dropdown">
-                        <button class="btn btn-white bg-white border dropdown-toggle d-flex align-items-center shadow-sm py-2 px-3" type="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle fs-5 me-2 text-primary"></i>
-                            <span class="fw-semibold text-dark me-2">{{ auth()->user()->name }}</span>
-                            <span class="badge bg-secondary text-capitalize d-none d-sm-inline-block">{{ auth()->user()->user_type }}</span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
-                            <li><a class="dropdown-item py-2" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2 text-primary"></i>Profile Settings</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item text-danger py-2"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
-                                </form>
-                            </li>
-                        </ul>
+                            <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2"
+                                    style="height: 36px; padding: 0 0.75rem;"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                <span class="sh-avatar" style="width: 22px; height: 22px; border-radius: 5px; font-size: 0.7rem;">
+                                    {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
+                                </span>
+                                <span class="fw-medium">{{ auth()->user()->name }}</span>
+                                <span class="text-muted d-none d-sm-inline text-capitalize" style="font-size: 0.75rem;">{{ auth()->user()->user_type }}</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end mt-2">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('profile.edit') }}">
+                                        <i class="bi bi-person text-muted"></i>
+                                        <span>Profile Settings</span>
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider my-1"></li>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item d-flex align-items-center gap-2 text-danger">
+                                            <i class="bi bi-box-arrow-right"></i>
+                                            <span>Logout</span>
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </header>
 
                 <!-- Flash Alerts -->
                 @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
-                        <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                        <i class="bi bi-check-circle"></i>
+                        <span>{{ session('success') }}</span>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
 
                 @if(session('error'))
-                    <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0" role="alert">
-                        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span>{{ session('error') }}</span>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
 
                 <!-- Page Main Section -->
                 @yield('content')
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
 
     <!-- Scripts: jQuery, Bootstrap 5, Chart.js, DataTables, SweetAlert2, Flatpickr -->

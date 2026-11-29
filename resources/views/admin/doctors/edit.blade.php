@@ -6,9 +6,9 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-md-9 col-lg-8">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square text-primary me-2"></i>Doctor Profile: {{ $doctor->user?->name }}</h5>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-pencil-square"></i><span>Doctor Profile: {{ $doctor->user?->name }}</span></h6>
                     <a href="{{ route('admin.doctors.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i> Back to Doctors
                     </a>

@@ -23,10 +23,10 @@
 
 ## ✨ 17 Core Modules & Features
 
-### 1. 🔑 Multi-Role Authentication & Full-Screen Auth
+### 1. 🔑 Multi-Role Authentication & Clinical Landing Page
 - Role-Based Access Control powered by `spatie/laravel-permission` with **Admin**, **Doctor**, and **Patient** roles.
-- Dedicated patient registration entryway (`/register/patient`) preventing unauthorized role elevation.
-- Full viewport height (`100vh`) dark gradient welcome screen and glassmorphism authentication layouts.
+- Dedicated patient registration entryway (`/register/patient`) and doctor registration (`/register/doctor`) preventing unauthorized role elevation.
+- Asymmetric landing hero with a live consultation-booking and digital prescription preview, paired with unified daylight authentication layouts.
 
 ### 2. 📊 Executive Dashboards
 - **Admin Dashboard**: Real-time stats (Total Doctors, Pending Approvals, Total Patients, Clickable Total Revenue card), Recent Appointments Monitor (left grid), and Doctor Approval Queue (right grid).
@@ -111,7 +111,8 @@
 
 - **Backend Framework:** [Laravel 12](https://laravel.com/) (PHP 8.2+)
 - **Role-Based Access Control (RBAC):** [Spatie Laravel-Permission](https://spatie.be/docs/laravel-permission/v6/introduction)
-- **Frontend & Styling:** Bootstrap 5.3, Bootstrap Icons, Vanilla CSS, Flatpickr Datepicker
+- **Frontend & Styling:** Bootstrap 5.3, Tailwind CSS, Alpine.js, Bootstrap Icons, `Instrument Sans` & `JetBrains Mono`, Daylight Clinical theme ([`public/css/clinical.css`](public/css/clinical.css)), Flatpickr Datepicker
+- **Email Delivery:** [Resend PHP](https://resend.com/) (`resend/resend-php`) with configurable `MAIL_MAILER` (`log` locally, `resend` on Render)
 - **DataTables Engine:** Yajra DataTables (`yajra/laravel-datatables-oracle`)
 - **PDF Generation:** Barryvdh Laravel DomPDF (`barryvdh/laravel-dompdf`)
 - **Image Processing:** Intervention Image (`intervention/image-laravel`)
@@ -214,7 +215,7 @@ This repository is pre-configured for Render using [`render.yaml`](render.yaml),
    php artisan key:generate --show
    ```
 3. Create a **Web Service** on Render connected to this repo with **Runtime: Docker** and **Health Check Path: `/up`**.
-4. Add the environment variables from [`render.yaml`](render.yaml) (`PORT=10000`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `DB_CONNECTION=pgsql`, `DATABASE_URL`, `DB_URL`, `DB_SSLMODE`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`, `SEED_ON_DEPLOY=true`).
+4. Add the environment variables from [`render.yaml`](render.yaml) (`PORT=10000`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `DB_CONNECTION=pgsql`, `DATABASE_URL`, `DB_URL`, `DB_SSLMODE`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`, `MAIL_MAILER=resend`, `RESEND_API_KEY`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, `SEED_ON_DEPLOY=true`).
 
 ### Using NeonDB (External Serverless PostgreSQL)
 Render's free PostgreSQL expires after its free trial period, so you can use **NeonDB** instead:

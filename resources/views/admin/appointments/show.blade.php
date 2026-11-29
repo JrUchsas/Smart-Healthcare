@@ -6,12 +6,9 @@
 @section('content')
 <div class="container-fluid px-0">
 
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <h1 class="h4 fw-bold mb-1">
-                <i class="bi bi-file-earmark-medical me-2 text-primary"></i>Appointment Details
-            </h1>
-            <small class="text-muted">Reference: <strong class="font-monospace text-primary">{{ $appointment->appointment_number }}</strong></small>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="text-muted" style="font-size: 0.875rem;">
+            Reference <span class="sh-mono fw-semibold text-dark">{{ $appointment->appointment_number }}</span>
         </div>
         <a href="{{ route('admin.appointments.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1"></i> Back to History
@@ -22,64 +19,66 @@
 
         {{-- Column 1: Appointment & Payment Status --}}
         <div class="col-lg-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white py-3">
-                    <h6 class="mb-0 fw-bold"><i class="bi bi-info-circle me-2 text-primary"></i>Appointment Status & Schedule</h6>
+            <div class="card h-100">
+                <div class="card-header">
+                    <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                        <i class="bi bi-info-circle"></i>
+                        <span>Appointment Status & Schedule</span>
+                    </h6>
                 </div>
-                <div class="card-body">
-                    <dl class="row mb-0">
-                        <dt class="col-sm-5 text-muted">Reference Number</dt>
-                        <dd class="col-sm-7"><span class="badge bg-dark-subtle text-dark border font-monospace">{{ $appointment->appointment_number }}</span></dd>
+                <div class="card-body p-4">
+                    <dl class="row mb-0" style="font-size: 0.875rem;">
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Reference Number</dt>
+                        <dd class="col-sm-7 mb-2"><span class="badge bg-light sh-mono">{{ $appointment->appointment_number }}</span></dd>
 
-                        <dt class="col-sm-5 text-muted">Appointment Date</dt>
-                        <dd class="col-sm-7 fw-semibold"><i class="bi bi-calendar3 text-primary me-1"></i>{{ $appointment->appointment_date?->format('d M Y') ?? 'N/A' }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Appointment Date</dt>
+                        <dd class="col-sm-7 fw-medium sh-figure mb-2">{{ $appointment->appointment_date?->format('d M Y') ?? 'N/A' }}</dd>
 
-                        <dt class="col-sm-5 text-muted">Time Slot</dt>
-                        <dd class="col-sm-7">
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Time Slot</dt>
+                        <dd class="col-sm-7 sh-mono mb-2">
                             @if($appointment->slot)
-                                <i class="bi bi-clock me-1"></i>
                                 {{ \Carbon\Carbon::parse($appointment->slot->start_time)->format('h:i A') }}
-                                &ndash;
+                                –
                                 {{ \Carbon\Carbon::parse($appointment->slot->end_time)->format('h:i A') }}
                             @else
                                 <span class="text-muted">N/A</span>
                             @endif
                         </dd>
 
-                        <dt class="col-sm-5 text-muted">Appointment Status</dt>
-                        <dd class="col-sm-7">
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Appointment Status</dt>
+                        <dd class="col-sm-7 mb-2">
                             @if($appointment->status === 'confirmed')
-                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Confirmed</span>
+                                <span class="badge bg-success-subtle">Confirmed</span>
                             @elseif($appointment->status === 'completed')
-                                <span class="badge bg-info"><i class="bi bi-check-all me-1"></i> Completed</span>
+                                <span class="badge bg-info-subtle">Completed</span>
                             @elseif($appointment->status === 'cancelled')
-                                <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Cancelled</span>
+                                <span class="badge bg-danger-subtle">Cancelled</span>
                             @else
-                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                <span class="badge bg-warning-subtle">Pending</span>
                             @endif
                         </dd>
 
-                        <dt class="col-sm-5 text-muted">Consultation Fee</dt>
-                        <dd class="col-sm-7 fw-bold text-success">৳{{ number_format($appointment->consultation_fee, 2) }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Consultation Fee</dt>
+                        <dd class="col-sm-7 fw-semibold sh-figure mb-2" style="color: var(--sh-accent);">৳{{ number_format($appointment->consultation_fee, 2) }}</dd>
 
-                        <dt class="col-sm-5 text-muted">Payment Status</dt>
-                        <dd class="col-sm-7">
+                        <dt class="col-sm-5 text-muted fw-normal mb-2">Payment Status</dt>
+                        <dd class="col-sm-7 mb-2">
                             @if($appointment->payment_status === 'paid')
-                                <span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle me-1"></i> Paid</span>
+                                <span class="badge bg-success-subtle">Paid</span>
                             @else
-                                <span class="badge bg-warning-subtle text-dark border"><i class="bi bi-hourglass-split me-1"></i> Unpaid</span>
+                                <span class="badge bg-warning-subtle">Unpaid</span>
                             @endif
                         </dd>
 
                         @if($appointment->invoice)
-                            <dt class="col-sm-5 text-muted">Invoice Ref</dt>
-                            <dd class="col-sm-7">
-                                <span class="font-monospace text-primary fw-semibold">{{ $appointment->invoice->invoice_number }}</span>
+                            <dt class="col-sm-5 text-muted fw-normal mb-2">Invoice Ref</dt>
+                            <dd class="col-sm-7 mb-2">
+                                <span class="sh-mono fw-medium" style="color: var(--sh-accent);">{{ $appointment->invoice->invoice_number }}</span>
                             </dd>
                         @endif
 
-                        <dt class="col-sm-5 text-muted">Patient Notes</dt>
-                        <dd class="col-sm-7 text-muted">{{ $appointment->patient_notes ?: 'No notes provided' }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal mb-0">Patient Notes</dt>
+                        <dd class="col-sm-7 text-secondary mb-0">{{ $appointment->patient_notes ?: 'No notes provided' }}</dd>
                     </dl>
                 </div>
             </div>
@@ -87,31 +86,34 @@
 
         {{-- Column 2: Doctor Information --}}
         <div class="col-lg-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white py-3">
-                    <h6 class="mb-0 fw-bold"><i class="bi bi-person-badge me-2 text-primary"></i>Doctor Information</h6>
+            <div class="card h-100">
+                <div class="card-header">
+                    <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2">
+                        <i class="bi bi-person-badge"></i>
+                        <span>Doctor Information</span>
+                    </h6>
                 </div>
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="avatar-md bg-info-subtle text-info rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width:48px;height:48px">
-                            <i class="bi bi-person-badge-fill fs-4"></i>
-                        </div>
+                <div class="card-body p-4">
+                    @php
+                        $docName = \Illuminate\Support\Str::startsWith($appointment->doctor?->user?->name, 'Dr.') ? $appointment->doctor?->user?->name : 'Dr. '.$appointment->doctor?->user?->name;
+                        $docInitials = strtoupper(substr(trim(str_replace('Dr.', '', $appointment->doctor?->user?->name ?? 'D')), 0, 2));
+                    @endphp
+                    <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom" style="border-color: var(--sh-border) !important;">
+                        <div class="sh-avatar sh-avatar-lg">{{ $docInitials }}</div>
                         <div>
-                            <h6 class="mb-0 fw-bold">
-                                {{ \Illuminate\Support\Str::startsWith($appointment->doctor?->user?->name, 'Dr.') ? $appointment->doctor?->user?->name : 'Dr. '.$appointment->doctor?->user?->name }}
-                            </h6>
-                            <small class="text-muted">{{ $appointment->doctor?->department?->name ?? 'General Medical' }}</small>
+                            <h6 class="mb-0 fw-semibold">{{ $docName }}</h6>
+                            <div class="text-muted" style="font-size: 0.8125rem;">{{ $appointment->doctor?->department?->name ?? 'General Medical' }}</div>
                         </div>
                     </div>
-                    <dl class="row mb-0 small">
-                        <dt class="col-sm-4 text-muted">Email</dt>
-                        <dd class="col-sm-8">{{ $appointment->doctor?->user?->email }}</dd>
+                    <dl class="row mb-0" style="font-size: 0.875rem;">
+                        <dt class="col-sm-4 text-muted fw-normal mb-2">Email</dt>
+                        <dd class="col-sm-8 mb-2">{{ $appointment->doctor?->user?->email }}</dd>
 
-                        <dt class="col-sm-4 text-muted">Specialization</dt>
-                        <dd class="col-sm-8">{{ $appointment->doctor?->specialization?->name ?? 'N/A' }}</dd>
+                        <dt class="col-sm-4 text-muted fw-normal mb-2">Specialization</dt>
+                        <dd class="col-sm-8 mb-2">{{ $appointment->doctor?->specialization?->name ?? 'N/A' }}</dd>
 
-                        <dt class="col-sm-4 text-muted">Experience</dt>
-                        <dd class="col-sm-8">{{ $appointment->doctor?->experience_years ? $appointment->doctor->experience_years.' Years' : 'N/A' }}</dd>
+                        <dt class="col-sm-4 text-muted fw-normal mb-0">Experience</dt>
+                        <dd class="col-sm-8 sh-figure mb-0">{{ $appointment->doctor?->experience_years ? $appointment->doctor->experience_years.' Years' : 'N/A' }}</dd>
                     </dl>
                 </div>
             </div>

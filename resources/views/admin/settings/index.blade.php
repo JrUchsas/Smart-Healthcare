@@ -11,9 +11,9 @@
         @method('PUT')
 
         {{-- 1. Clinic & Hospital Identity --}}
-        <div class="card shadow-sm border-0 mb-4">
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-hospital me-2 text-primary"></i>Clinic & Hospital Identity</h5>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-hospital"></i><span>Clinic & Hospital Identity</span></h6>
             </div>
             <div class="card-body p-4">
                 <div class="row g-4">
@@ -57,9 +57,9 @@
         </div>
 
         {{-- 2. Financial & Billing Parameters --}}
-        <div class="card shadow-sm border-0 mb-4">
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-currency-dollar me-2 text-success"></i>Financial & Billing Parameters</h5>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-currency-dollar"></i><span>Financial & Billing Parameters</span></h6>
             </div>
             <div class="card-body p-4">
                 <div class="row g-4">
@@ -94,9 +94,9 @@
         </div>
 
         {{-- 3. Appointment Scheduling Rules --}}
-        <div class="card shadow-sm border-0 mb-4">
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-calendar-range me-2 text-info"></i>Appointment Scheduling Rules</h5>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-calendar-range"></i><span>Appointment Scheduling Rules</span></h6>
             </div>
             <div class="card-body p-4">
                 <div class="row g-4">
@@ -136,9 +136,9 @@
         </div>
 
         {{-- 4. Notifications & Feature Toggles --}}
-        <div class="card shadow-sm border-0 mb-4">
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-bell me-2 text-warning"></i>Notifications & Feature Toggles</h5>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-semibold d-flex align-items-center gap-2"><i class="bi bi-bell"></i><span>Notifications & Feature Toggles</span></h6>
             </div>
             <div class="card-body p-4">
                 <div class="row g-4">
@@ -179,8 +179,8 @@
         </div>
 
         <div class="d-flex justify-content-end mb-4">
-            <button type="submit" class="btn btn-primary px-5 py-2 fw-semibold">
-                <i class="bi bi-check-circle-fill me-2"></i> Save All System Settings
+            <button type="submit" class="btn btn-primary px-4">
+                Save All System Settings
             </button>
         </div>
     </form>

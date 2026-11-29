@@ -8,29 +8,37 @@
         <title>{{ config('app.name', 'Smart Healthcare') }}</title>
 
         <!-- Fonts & Icons -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased bg-slate-900">
-        <div class="min-h-screen flex flex-col justify-between items-center py-6 px-4 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900">
-            <div class="w-full flex justify-between items-center max-w-4xl px-4">
-                <a href="/" class="flex items-center space-x-2 text-white font-bold text-xl">
-                    <i class="bi bi-heart-pulse-fill text-red-500 text-2xl"></i>
+    <body class="font-sans text-zinc-900 antialiased bg-[#f7f6f3]">
+        <div class="min-h-screen flex flex-col justify-between items-center py-6 px-4 sm:px-6">
+            <div class="w-full flex justify-between items-center max-w-4xl">
+                <a href="/" class="inline-flex items-center gap-2.5 text-zinc-900 font-semibold text-base tracking-tight no-underline">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect width="24" height="24" rx="6" fill="#0f766e" />
+                        <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
                     <span>Smart Healthcare</span>
                 </a>
-                <a href="/" class="text-sm text-teal-300 hover:text-white transition">
-                    <i class="bi bi-arrow-left me-1"></i> Back to Home
+                <a href="/" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors duration-150">
+                    <i class="bi bi-arrow-left text-sm"></i>
+                    <span>Back to home</span>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md my-auto px-6 py-6 bg-white/95 backdrop-blur-md shadow-2xl overflow-hidden rounded-2xl border border-white/20">
+            <div class="w-full sm:max-w-md my-auto p-6 sm:p-8 bg-white rounded-2xl border border-zinc-900/10 shadow-[0_8px_24px_rgba(24,24,27,0.05)]">
                 {{ $slot }}
             </div>
 
+            <div class="text-xs text-zinc-500">
+                Smart Healthcare Clinical Portal
+            </div>
         </div>
     </body>
 </html>
