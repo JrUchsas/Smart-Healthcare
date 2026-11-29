@@ -1,10 +1,11 @@
 <x-guest-layout>
-    <div class="mb-6">
-        <h1 class="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">Create an account</h1>
-        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Select your role to set up your Smart Healthcare profile</p>
-    </div>
+    <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-[22px] font-medium tracking-[-0.02em] text-zinc-900 dark:text-[#ededed]">Create an account</h2>
+            <p class="text-[13px] text-zinc-600 dark:text-[#a1a1a6] mt-1">Select your role to set up your Smart Healthcare profile</p>
+        </div>
 
-    <form method="POST" action="{{ route('register') }}">
+        <form method="POST" action="{{ route('register') }}">
         @csrf
 
         <!-- Account Type Selector -->
@@ -70,4 +71,5 @@
             </x-primary-button>
         </div>
     </form>
+    </div>
 </x-guest-layout>

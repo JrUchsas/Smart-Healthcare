@@ -84,6 +84,24 @@
         </div>
     </div>
 
+    {{-- Department Revenue Chart --}}
+    @if($departments->isNotEmpty())
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="mb-0 fw-semibold">Department revenue comparison</h6>
+                    <div class="text-muted" style="font-size: 0.75rem;">Total vs {{ \Carbon\Carbon::parse($month.'-01')->format('F Y') }} revenue (৳)</div>
+                </div>
+                <span class="sh-mono" style="font-size: 0.75rem; color: var(--sh-accent-text);">৳ / dept</span>
+            </div>
+            <div class="card-body p-4">
+                <div style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="departmentRevenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    @endif
+
     {{-- Department Revenue Breakdown --}}
     @php
         $maxDeptRevenue = max((float) ($departments->max('total_revenue') ?? 0), 1);
@@ -212,3 +230,97 @@
 
 </div>
 @endsection
+
+@push('scripts')
+@if($departments->isNotEmpty())
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var canvas = document.getElementById('departmentRevenueChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        var deptLabels = @json($departments->pluck('name')->values());
+        var totalValues = @json($departments->pluck('total_revenue')->values());
+        var monthlyValues = @json($departments->pluck('monthly_revenue')->values());
+        var chartInstance = null;
+
+        function buildChart() {
+            var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            var gridColor = isDark ? 'rgba(237, 237, 237, 0.06)' : 'rgba(24, 24, 27, 0.07)';
+            var tickColor = isDark ? '#85858b' : '#71717a';
+            var totalBarColor = isDark ? '#14b8a6' : '#0f766e';
+            var monthlyBarColor = isDark ? '#2a2a2e' : '#d4d0c5';
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: deptLabels,
+                    datasets: [
+                        {
+                            label: 'Total Revenue (৳)',
+                            data: totalValues,
+                            backgroundColor: totalBarColor,
+                            borderWidth: 0,
+                            borderRadius: 4,
+                            maxBarThickness: 28
+                        },
+                        {
+                            label: 'Selected Month (৳)',
+                            data: monthlyValues,
+                            backgroundColor: monthlyBarColor,
+                            borderWidth: 0,
+                            borderRadius: 4,
+                            maxBarThickness: 28
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: {
+                                boxWidth: 10,
+                                boxHeight: 10,
+                                color: tickColor,
+                                font: { family: "'Inter', sans-serif", size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: isDark ? '#19191b' : '#ffffff',
+                            borderColor: isDark ? 'rgba(237, 237, 237, 0.12)' : 'rgba(24, 24, 27, 0.12)',
+                            borderWidth: 1,
+                            titleColor: isDark ? '#ededed' : '#18181b',
+                            bodyColor: isDark ? '#a1a1a6' : '#52525b',
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { color: gridColor },
+                            ticks: { color: tickColor, font: { family: "'JetBrains Mono', monospace", size: 11 } }
+                        },
+                        y: {
+                            grid: { color: gridColor },
+                            border: { display: false },
+                            beginAtZero: true,
+                            ticks: { color: tickColor, font: { family: "'JetBrains Mono', monospace", size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        buildChart();
+        window.addEventListener('sh-theme-changed', buildChart);
+    });
+</script>
+@endif
+@endpush

@@ -14,20 +14,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Instrument Sans', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
                 mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
-            },
-            colors: {
-                clinical: {
-                    bg: '#f6f5f1',
-                    surface: '#ffffff',
-                    raised: '#eeece6',
-                    ink: '#18181b',
-                    secondary: '#52525b',
-                    muted: '#71717a',
-                    teal: '#0f766e',
-                    'teal-dark': '#115e59',
-                },
             },
         },
     },

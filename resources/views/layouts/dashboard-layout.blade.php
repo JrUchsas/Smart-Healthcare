@@ -11,12 +11,11 @@
         (function () {
             try {
                 var t = localStorage.getItem('sh-theme');
-                if (t !== 'light' && t !== 'dark') {
-                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
+                if (t !== 'light' && t !== 'dark') { t = 'dark'; }
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 document.documentElement.setAttribute('data-theme', t);
                 document.documentElement.setAttribute('data-bs-theme', t);
+                document.documentElement.style.colorScheme = t;
             } catch (e) {}
         })();
     </script>
@@ -24,7 +23,7 @@
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
@@ -41,9 +40,8 @@
         <nav class="sh-sidebar p-3 d-flex flex-column" id="sidebarMenu" aria-label="Primary navigation">
             <div class="d-flex align-items-center justify-content-between px-2 py-2 mb-3">
                 <a href="{{ url('/dashboard') }}" class="sh-sidebar-brand">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect width="24" height="24" rx="6" fill="#0f766e" />
-                        <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--sh-accent-text); flex-shrink: 0;" aria-hidden="true">
+                        <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
                     </svg>
                     <span>Smart Healthcare</span>
                 </a>
@@ -71,9 +69,8 @@
                 <!-- Mobile Navigation Bar -->
                 <div class="d-flex d-md-none align-items-center justify-content-between mb-3 px-3 py-2 border rounded-3" style="background-color: var(--sh-surface); border-color: var(--sh-border) !important;">
                     <a href="{{ url('/dashboard') }}" class="sh-sidebar-brand">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <rect width="24" height="24" rx="6" fill="#0f766e" />
-                            <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--sh-accent-text); flex-shrink: 0;" aria-hidden="true">
+                            <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
                         </svg>
                         <span>Smart Healthcare</span>
                     </a>

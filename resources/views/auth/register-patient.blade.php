@@ -1,14 +1,15 @@
 <x-guest-layout>
-    <div class="mb-6">
-        <h1 class="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">Create Patient Account</h1>
-        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Book appointments and manage your health records</p>
-        <div class="mt-3 px-3 py-2 bg-[#f6f5f1] dark:bg-[#222429] border border-zinc-900/10 dark:border-white/10 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 flex items-center justify-between">
-            <span>Are you a medical doctor?</span>
-            <a href="{{ route('register.doctor') }}" class="font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:text-[#115e59] underline underline-offset-2">Register as a Doctor</a>
+    <div class="bg-white dark:bg-[#19191b] border border-zinc-900/10 dark:border-white/[0.08] rounded-2xl p-6 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-[22px] font-medium tracking-[-0.02em] text-zinc-900 dark:text-[#ededed]">Create Patient Account</h2>
+            <p class="text-[13px] text-zinc-600 dark:text-[#a1a1a6] mt-1">Book appointments and manage your health records</p>
+            <div class="mt-3 px-3 py-2 bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-lg text-xs text-zinc-700 dark:text-[#a1a1a6] flex items-center justify-between">
+                <span>Are you a medical doctor?</span>
+                <a href="{{ route('register.doctor') }}" class="font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:underline underline-offset-2">Register as a Doctor</a>
+            </div>
         </div>
-    </div>
 
-    <form method="POST" action="{{ route('register.patient') }}">
+        <form method="POST" action="{{ route('register.patient') }}">
         @csrf
 
         <!-- Full Name -->
@@ -49,4 +50,5 @@
             </x-primary-button>
         </div>
     </form>
+    </div>
 </x-guest-layout>

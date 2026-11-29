@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,382 +10,246 @@
         (function () {
             try {
                 var t = localStorage.getItem('sh-theme');
-                if (t !== 'light' && t !== 'dark') {
-                    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
+                if (t !== 'light' && t !== 'dark') { t = 'dark'; }
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 document.documentElement.setAttribute('data-theme', t);
                 document.documentElement.setAttribute('data-bs-theme', t);
+                document.documentElement.style.colorScheme = t;
             } catch (e) {}
         })();
     </script>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="{{ asset('css/clinical.css') }}" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        .sh-landing-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--sh-bg);
-            color: var(--sh-text);
-        }
-
-        .sh-landing-nav {
-            border-bottom: 1px solid var(--sh-border);
-            background-color: var(--sh-bg);
-            position: sticky;
-            top: 0;
-            z-index: 30;
-        }
-
-        .sh-hero-section {
-            flex: 1 1 auto;
-            display: flex;
-            align-items: center;
-            padding: 3.5rem 0 3rem;
-        }
-
-        .sh-hero-title {
-            font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-            line-height: 1.06;
-            font-weight: 500;
-            letter-spacing: -0.025em;
-            color: var(--sh-text);
-            margin-bottom: 1.25rem;
-        }
-
-        .sh-hero-subhead {
-            font-size: 1.125rem;
-            line-height: 1.65rem;
-            font-weight: 400;
-            color: var(--sh-text-secondary);
-            max-width: 34rem;
-            margin-bottom: 2rem;
-        }
-
-        .sh-hero-meta {
-            margin-top: 2.25rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--sh-border);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem 1.75rem;
-            font-size: 0.875rem;
-            color: var(--sh-text-secondary);
-        }
-
-        .sh-preview-stage {
-            position: relative;
-            padding: 1rem;
-        }
-
-        .sh-preview-dots {
-            position: absolute;
-            inset: -16px;
-            background-image: radial-gradient(var(--sh-border-strong) 1px, transparent 1px);
-            background-size: 18px 18px;
-            mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-            -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .sh-preview-frame {
-            position: relative;
-            background-color: var(--sh-raised);
-            border: 1px solid var(--sh-border);
-            border-radius: 16px;
-            padding: 12px;
-            box-shadow: var(--sh-shadow-float);
-        }
-
-        .sh-preview-card {
-            background-color: var(--sh-surface);
-            border: 1px solid var(--sh-border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .sh-preview-chrome {
-            background-color: var(--sh-bg);
-            border-bottom: 1px solid var(--sh-border);
-            padding: 0.75rem 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .sh-window-dots {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .sh-window-dots span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--sh-border-strong);
-        }
-
-        .sh-slot-chip {
-            width: 100%;
-            font-family: var(--sh-font-mono);
-            font-size: 0.75rem;
-            padding: 0.5rem 0.5rem;
-            border-radius: 6px;
-            border: 1px solid var(--sh-border-strong);
-            background-color: var(--sh-surface);
-            color: var(--sh-text-secondary);
-            text-align: center;
-            cursor: pointer;
-            transition: background-color 140ms var(--sh-ease), border-color 140ms var(--sh-ease), color 140ms var(--sh-ease), transform 120ms var(--sh-ease);
-        }
-
-        .sh-slot-chip:hover {
-            background-color: var(--sh-raised);
-            color: var(--sh-text);
-        }
-
-        .sh-slot-chip:active {
-            transform: scale(0.98);
-        }
-
-        .sh-slot-chip.is-selected {
-            background-color: var(--sh-accent);
-            border-color: var(--sh-accent);
-            color: #ffffff;
-            font-weight: 500;
-        }
-
-        .sh-portal-strip {
-            border-top: 1px solid var(--sh-border);
-            padding: 2.5rem 0;
-            background-color: var(--sh-surface);
-        }
-
-        .sh-portal-card {
-            padding: 1.25rem 1.5rem;
-            border: 1px solid var(--sh-border);
-            border-radius: 12px;
-            background-color: var(--sh-bg);
-            height: 100%;
-        }
-
-        .sh-landing-footer {
-            border-top: 1px solid var(--sh-border);
-            padding: 1.25rem 0;
-            font-size: 0.8125rem;
-            color: var(--sh-text-muted);
-            background-color: var(--sh-bg);
-        }
-
-        @keyframes shFadeRise {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .sh-enter {
-            animation: shFadeRise 380ms var(--sh-ease) both;
-        }
-
-        .sh-enter-delayed {
-            animation: shFadeRise 420ms var(--sh-ease) 60ms both;
-        }
+        [x-cloak] { display: none !important; }
     </style>
 </head>
-<body>
-    <div class="sh-landing-shell">
-        {{-- Top Navbar Header --}}
-        <nav class="navbar navbar-expand-lg sh-landing-nav py-3">
-            <div class="container" style="max-width: 1200px;">
-                <a class="sh-sidebar-brand" href="{{ url('/') }}">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <rect width="24" height="24" rx="6" fill="#0f766e" />
-                        <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                    <span>Smart Healthcare</span>
+<body class="h-full bg-[#f6f5f1] dark:bg-[#141415] text-[#18181b] dark:text-[#ededed] font-sans antialiased selection:bg-[#14b8a6]/25">
+    <div class="min-h-screen flex flex-col justify-between bg-[#f6f5f1] dark:bg-[#141415]">
+
+        {{-- Sticky Top Navbar --}}
+        <header class="sticky top-0 z-30 border-b border-zinc-900/10 dark:border-white/[0.08] bg-[#eeece6]/90 dark:bg-[#0f0f10]/90 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <a href="/" class="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf]/60 rounded-md">
+                    <x-application-logo />
                 </a>
 
-                <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
-                    <button type="button" class="sh-theme-btn" style="width: 36px; padding: 0;" data-theme-toggle aria-label="Toggle theme">
+                <nav class="flex items-center gap-3 sm:gap-4">
+                    <button type="button"
+                            data-theme-toggle
+                            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-zinc-900/15 dark:border-white/[0.08] bg-white dark:bg-[#19191b] text-[13px] font-medium text-zinc-700 dark:text-[#a1a1a6] hover:bg-[#e8e5dd] dark:hover:bg-[#232325] dark:hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
+                            aria-label="Toggle theme">
                         <i class="bi bi-sun" data-theme-icon="sun" style="display: none;"></i>
                         <i class="bi bi-moon" data-theme-icon="moon"></i>
+                        <span data-theme-label class="hidden sm:inline">Light</span>
                     </button>
-                    <button class="navbar-toggler border" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                </div>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <div class="ms-auto d-flex align-items-center gap-3 mt-3 mt-lg-0">
-                        <button type="button" class="sh-theme-btn d-none d-lg-inline-flex" data-theme-toggle aria-label="Toggle theme">
-                            <i class="bi bi-sun" data-theme-icon="sun" style="display: none;"></i>
-                            <i class="bi bi-moon" data-theme-icon="moon"></i>
-                            <span data-theme-label>Dark</span>
-                        </button>
+                    @if (Route::has('login'))
+                        @auth
+                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center h-9 px-4 rounded-lg bg-[#18181b] hover:bg-[#27272a] dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#141415] font-medium text-[13px] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150">
+                                Open dashboard
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="text-[13px] font-medium text-zinc-600 dark:text-[#a1a1a6] hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150 px-2 py-1.5">
+                                Sign in
+                            </a>
 
-                        @if (Route::has('login'))
-                            @auth
-                                <a href="{{ url('/dashboard') }}" class="btn btn-primary">
-                                    Dashboard
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="inline-flex items-center h-9 px-4 rounded-lg bg-[#18181b] hover:bg-[#27272a] dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#141415] font-medium text-[13px] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150">
+                                    Get started
                                 </a>
-                            @else
-                                <a href="{{ route('login') }}" class="text-decoration-none fw-medium px-2 py-1" style="color: var(--sh-text-secondary); font-size: 0.875rem;">
-                                    Sign in
-                                </a>
-                                @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="btn btn-primary">
-                                        Register
-                                    </a>
-                                @endif
-                            @endauth
-                        @endif
-                    </div>
-                </div>
+                            @endif
+                        @endauth
+                    @endif
+                </nav>
             </div>
-        </nav>
+        </header>
 
-        {{-- Hero Body Content --}}
-        <main class="sh-hero-section">
-            <div class="container" style="max-width: 1200px;">
-                <div class="row align-items-center g-5">
-                    <div class="col-lg-6 sh-enter">
-                        <h1 class="sh-hero-title">
-                            Specialist appointments and digital prescriptions in one clinic
+        {{-- Main Hero + Capabilities --}}
+        <main class="flex-1">
+            {{-- Hero + Rising Full-Width Product Preview --}}
+            <section class="relative overflow-hidden border-b border-zinc-900/10 dark:border-white/[0.08]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 lg:pt-24 pb-0">
+                    {{-- Text Block --}}
+                    <div class="max-w-2xl space-y-5">
+                        <h1 class="text-[36px] sm:text-[48px] lg:text-[56px] font-medium text-zinc-900 dark:text-[#ededed] tracking-[-0.03em] leading-[1.06]">
+                            Book specialists, manage clinical care in one portal
                         </h1>
 
-                        <p class="sh-hero-subhead">
-                            Connect with verified specialists, reserve open consultation slots, complete fee checkout with itemized invoices, receive PDF prescriptions, and message your physician directly.
+                        <p class="text-[16px] sm:text-[18px] text-zinc-600 dark:text-[#a1a1a6] leading-[1.6] max-w-[36rem]">
+                            Search verified doctors by department, reserve time-locked consultation slots, complete fee checkout with itemized invoices, receive PDF prescriptions, and message your physician directly.
                         </p>
 
-                        <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
                             @auth
-                                <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-lg">
-                                    Go to Dashboard
+                                <a href="{{ url('/dashboard') }}" class="inline-flex items-center h-11 px-5 rounded-lg bg-[#18181b] hover:bg-[#27272a] dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#141415] font-medium text-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.98] transition-[background-color,transform] duration-150">
+                                    Open dashboard
                                 </a>
                             @else
                                 @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="btn btn-primary btn-lg">
+                                    <a href="{{ route('register') }}" class="inline-flex items-center h-11 px-5 rounded-lg bg-[#18181b] hover:bg-[#27272a] dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#141415] font-medium text-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.98] transition-[background-color,transform] duration-150">
                                         Book appointment
                                     </a>
                                 @endif
                                 @if (Route::has('login'))
-                                    <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-lg">
-                                        Sign in to portal
+                                    <a href="{{ route('login') }}" class="inline-flex items-center h-11 px-5 rounded-lg bg-white hover:bg-[#eeece6] dark:bg-[#19191b] dark:hover:bg-[#232325] border border-zinc-900/15 dark:border-white/[0.08] text-zinc-900 dark:text-[#ededed] font-medium text-[14px] transition-colors duration-150">
+                                        Sign in
                                     </a>
                                 @endif
                             @endauth
                         </div>
-
-                        <div class="sh-hero-meta">
-                            <span class="d-inline-flex align-items-center gap-2">
-                                <span class="sh-status-dot sh-status-dot-positive"></span>
-                                Verified specialist directory
-                            </span>
-                            <span class="d-inline-flex align-items-center gap-2">
-                                <i class="bi bi-calendar-check text-muted"></i>
-                                Slot-locked scheduling
-                            </span>
-                            <span class="d-inline-flex align-items-center gap-2">
-                                <i class="bi bi-file-medical text-muted"></i>
-                                Downloadable PDF prescriptions
-                            </span>
-                        </div>
                     </div>
 
-                    {{-- Coded Clinical Preview --}}
-                    <div class="col-lg-6 sh-enter-delayed">
-                        <div class="sh-preview-stage">
-                            <div class="sh-preview-dots" aria-hidden="true"></div>
-                            <div class="sh-preview-frame" aria-label="Clinical booking and prescription preview">
-                                <div class="sh-preview-card">
-                                    {{-- Preview Window Chrome --}}
-                                    <div class="sh-preview-chrome">
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="sh-window-dots" aria-hidden="true">
-                                                <span></span><span></span><span></span>
-                                            </div>
-                                            <span class="fw-medium" style="font-size: 0.8125rem;">Consultation booking</span>
+                    {{-- Rising Product Preview Window --}}
+                    <div class="mt-12 sm:mt-16 rounded-t-2xl border border-b-0 border-zinc-900/10 dark:border-white/[0.08] bg-white dark:bg-[#19191b] shadow-[0_20px_56px_rgba(24,24,27,0.08)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.6)] overflow-hidden">
+                        {{-- Window Chrome --}}
+                        <div class="h-11 px-4 sm:px-6 border-b border-zinc-900/10 dark:border-white/[0.08] bg-[#eeece6] dark:bg-[#0f0f10] flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">
+                                <span class="w-2 h-2 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf]"></span>
+                                <span>Clinic portal</span>
+                                <span class="opacity-50">/</span>
+                                <span class="text-zinc-700 dark:text-[#a1a1a6]">Consultation overview</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-[12px] font-mono tabular-nums text-zinc-600 dark:text-[#a1a1a6]">
+                                <span>APT-2026-0418</span>
+                                <span class="hidden sm:inline text-zinc-500 dark:text-[#85858b]">Slot-locked &middot; PDF Rx</span>
+                            </div>
+                        </div>
+
+                        {{-- Preview Body --}}
+                        <div class="p-4 sm:p-6 space-y-5">
+                            {{-- 4-Stat Telemetry Strip --}}
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Active specialists</p>
+                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
+                                        24 <span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">doctors</span>
+                                    </p>
+                                    <p class="mt-2 text-[12px] font-mono text-[#15803d] dark:text-[#4cc38a]">8 departments</p>
+                                </div>
+
+                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Morning shift slots</p>
+                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
+                                        18 <span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">open</span>
+                                    </p>
+                                    <p class="mt-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">30 min intervals</p>
+                                </div>
+
+                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Consultation fee</p>
+                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-[#0f766e] dark:text-[#2dd4bf] tabular-nums">
+                                        ৳800<span class="text-[13px] font-mono text-zinc-500 dark:text-[#85858b]">.00</span>
+                                    </p>
+                                    <p class="mt-2 text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">Instant invoice</p>
+                                </div>
+
+                                <div class="bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4">
+                                    <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">Digital Rx issued</p>
+                                    <p class="mt-1.5 text-[24px] sm:text-[28px] font-medium leading-none text-zinc-900 dark:text-[#ededed] tabular-nums">
+                                        RX-0891
+                                    </p>
+                                    <p class="mt-2 text-[12px] font-mono text-[#15803d] dark:text-[#4cc38a]">PDF ready</p>
+                                </div>
+                            </div>
+
+                            {{-- Bottom Split: Weekly Consultation Cadence + Active Consultations & Rx --}}
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                {{-- Weekly Consultation Cadence --}}
+                                <div class="lg:col-span-7 bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 sm:p-5">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="text-[14px] font-medium text-zinc-900 dark:text-[#ededed]">Consultation volume</p>
+                                            <p class="text-[12px] text-zinc-500 dark:text-[#85858b]">7-day completed visits</p>
                                         </div>
-                                        <span class="sh-mono text-muted" style="font-size: 0.75rem;">APT-2026-0418</span>
+                                        <span id="preview-bar-readout" class="text-[12px] font-mono tabular-nums text-[#0f766e] dark:text-[#2dd4bf]">Today &middot; 28 visits</span>
                                     </div>
+                                    <div class="h-36 flex items-end gap-2 sm:gap-3 pt-4 border-b border-zinc-900/10 dark:border-white/[0.08] pb-2" id="preview-cadence-bars">
+                                        @php
+                                            $previewBars = [
+                                                ['day' => 'Mon', 'h' => 58, 'visits' => 22, 'active' => false],
+                                                ['day' => 'Tue', 'h' => 74, 'visits' => 26, 'active' => false],
+                                                ['day' => 'Wed', 'h' => 46, 'visits' => 17, 'active' => false],
+                                                ['day' => 'Thu', 'h' => 66, 'visits' => 24, 'active' => false],
+                                                ['day' => 'Fri', 'h' => 38, 'visits' => 14, 'active' => false],
+                                                ['day' => 'Sat', 'h' => 52, 'visits' => 19, 'active' => false],
+                                                ['day' => 'Sun', 'h' => 82, 'visits' => 28, 'active' => true],
+                                            ];
+                                        @endphp
+                                        @foreach ($previewBars as $bar)
+                                            <button type="button"
+                                                    data-day="{{ $bar['day'] }}"
+                                                    data-visits="{{ $bar['visits'] }}"
+                                                    class="preview-bar-btn flex-1 flex flex-col items-center justify-end h-full gap-1.5 cursor-pointer group focus:outline-none">
+                                                <div class="w-full flex items-end justify-center flex-1">
+                                                    <div class="preview-bar-fill w-full max-w-[36px] rounded-t transition-colors duration-150 {{ $bar['active'] ? 'bg-[#0f766e] dark:bg-[#14b8a6]' : 'bg-zinc-300 dark:bg-[#2a2a2e] group-hover:bg-zinc-400 dark:group-hover:bg-[#3a3a40]' }}"
+                                                         style="height: {{ $bar['h'] }}%"></div>
+                                                </div>
+                                            </button>
+                                        @endforeach
+                                    </div>
+                                    <div class="flex items-center gap-2 sm:gap-3 pt-2">
+                                        @foreach ($previewBars as $bar)
+                                            <div class="flex-1 text-center text-[11px] font-mono {{ $bar['active'] ? 'text-zinc-900 dark:text-[#ededed]' : 'text-zinc-500 dark:text-[#85858b]' }}">
+                                                {{ $bar['day'] }}
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
 
-                                    <div class="p-4">
-                                        {{-- Doctor Summary --}}
-                                        <div class="d-flex align-items-center justify-content-between gap-3 pb-3 mb-3 border-bottom" style="border-color: var(--sh-border) !important;">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="sh-avatar">NR</div>
-                                                <div>
-                                                    <div class="fw-semibold" style="font-size: 0.9375rem;">Dr. Nadia Rahman</div>
-                                                    <div class="text-muted" style="font-size: 0.8125rem;">Cardiology &middot; MBBS, MD &middot; 11 yrs</div>
+                                {{-- Recent Appointments & Prescriptions --}}
+                                <div class="lg:col-span-5 bg-[#f6f5f1] dark:bg-[#141415] border border-zinc-900/10 dark:border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <p class="text-[14px] font-medium text-zinc-900 dark:text-[#ededed]">Today's schedule</p>
+                                        <span class="text-[12px] font-mono text-zinc-500 dark:text-[#85858b]">3 consultations</span>
+                                    </div>
+                                    <div class="divide-y divide-zinc-900/10 dark:divide-white/[0.08]">
+                                        <div class="py-2.5 flex items-center justify-between gap-3">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a] shrink-0"></span>
+                                                <div class="min-w-0">
+                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Nadia Rahman</p>
+                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Cardiology &middot; 10:00 AM</p>
                                                 </div>
                                             </div>
-                                            <div class="text-end">
-                                                <div class="text-muted" style="font-size: 0.75rem;">Consultation fee</div>
-                                                <div class="fw-semibold sh-figure" style="font-size: 0.9375rem; color: var(--sh-accent-text);">৳800.00</div>
+                                            <div class="text-right font-mono tabular-nums shrink-0">
+                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">৳800.00</p>
+                                                <p class="text-[11px] text-[#15803d] dark:text-[#4cc38a]">Confirmed</p>
                                             </div>
                                         </div>
 
-                                        {{-- Interactive Slot Selection Row --}}
-                                        <div class="mb-4">
-                                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <span style="font-size: 0.8125rem; font-weight: 500;">
-                                                    Morning shift &middot; <span id="preview-selected-time" class="sh-mono" style="color: var(--sh-accent-text);">10:00 AM</span>
-                                                </span>
-                                                <span class="text-muted sh-mono" style="font-size: 0.75rem;">09:00 – 12:00</span>
+                                        <div class="py-2.5 flex items-center justify-between gap-3">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa] shrink-0"></span>
+                                                <div class="min-w-0">
+                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Farhan Ahmed</p>
+                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Neurology &middot; 11:30 AM</p>
+                                                </div>
                                             </div>
-                                            <div class="row g-2" id="preview-slot-grid">
-                                                <div class="col-6 col-sm-3">
-                                                    <button type="button" class="sh-slot-chip" data-slot="09:30 AM">09:30 AM</button>
-                                                </div>
-                                                <div class="col-6 col-sm-3">
-                                                    <button type="button" class="sh-slot-chip is-selected" data-slot="10:00 AM">10:00 AM</button>
-                                                </div>
-                                                <div class="col-6 col-sm-3">
-                                                    <button type="button" class="sh-slot-chip" data-slot="10:30 AM">10:30 AM</button>
-                                                </div>
-                                                <div class="col-6 col-sm-3">
-                                                    <button type="button" class="sh-slot-chip" data-slot="11:00 AM">11:00 AM</button>
-                                                </div>
+                                            <div class="text-right font-mono tabular-nums shrink-0">
+                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">RX-0891</p>
+                                                <p class="text-[11px] text-[#0f766e] dark:text-[#2dd4bf]">PDF Ready</p>
                                             </div>
                                         </div>
 
-                                        {{-- Prescription Pad Preview --}}
-                                        <div class="sh-subtle-box p-3">
-                                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <span class="fw-medium" style="font-size: 0.8125rem;">Digital prescription</span>
-                                                <span class="badge bg-success-subtle sh-mono">Issued &middot; RX-0891</span>
-                                            </div>
-                                            <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--sh-border) !important; font-size: 0.8125rem;">
-                                                <div>
-                                                    <div class="fw-medium">Amlodipine 5mg</div>
-                                                    <div class="text-muted" style="font-size: 0.75rem;">1 tablet once daily after breakfast</div>
+                                        <div class="py-2.5 flex items-center justify-between gap-3">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] shrink-0"></span>
+                                                <div class="min-w-0">
+                                                    <p class="text-[13px] font-medium text-zinc-900 dark:text-[#ededed] truncate">Dr. Samira Chowdhury</p>
+                                                    <p class="text-[12px] font-mono tabular-nums text-zinc-500 dark:text-[#85858b]">Pediatrics &middot; 02:00 PM</p>
                                                 </div>
-                                                <span class="sh-mono text-muted align-self-center" style="font-size: 0.75rem;">30 days</span>
                                             </div>
-                                            <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--sh-border) !important; font-size: 0.8125rem;">
-                                                <div>
-                                                    <div class="fw-medium">Atorvastatin 10mg</div>
-                                                    <div class="text-muted" style="font-size: 0.75rem;">1 tablet nightly before sleep</div>
-                                                </div>
-                                                <span class="sh-mono text-muted align-self-center" style="font-size: 0.75rem;">30 days</span>
-                                            </div>
-                                            <div class="d-flex justify-content-between align-items-center pt-2" style="font-size: 0.75rem;">
-                                                <span class="text-muted">Invoice <span class="sh-mono">INV-0418</span> &middot; Paid ৳800.00</span>
-                                                <span class="fw-medium" style="color: var(--sh-accent-text);">PDF ready</span>
+                                            <div class="text-right font-mono tabular-nums shrink-0">
+                                                <p class="text-[13px] text-zinc-900 dark:text-[#ededed]">৳650.00</p>
+                                                <p class="text-[11px] text-zinc-500 dark:text-[#85858b]">Open slot</p>
                                             </div>
                                         </div>
                                     </div>
@@ -394,75 +258,119 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </section>
 
-        {{-- Quiet Three-Portal Overview --}}
-        <section class="sh-portal-strip">
-            <div class="container" style="max-width: 1200px;">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <div class="sh-portal-card">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="sh-stat-icon"><i class="bi bi-calendar2-check"></i></span>
-                                <h6 class="mb-0 fw-semibold">Patient portal</h6>
-                            </div>
-                            <p class="text-secondary mb-0" style="font-size: 0.875rem; line-height: 1.5;">
-                                Search doctors by specialty, reserve time slots, pay consultation fees with itemized receipts, and view prescriptions.
-                            </p>
-                        </div>
+            {{-- 6-Cell Hairline Capabilities Grid --}}
+            <section class="py-20 sm:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-xl mb-12">
+                        <h2 class="text-[28px] sm:text-[34px] font-medium text-zinc-900 dark:text-[#ededed] tracking-[-0.02em] leading-[1.15]">
+                            Built for patients, doctors, and clinic teams
+                        </h2>
+                        <p class="text-[15px] text-zinc-600 dark:text-[#a1a1a6] mt-3 leading-relaxed">
+                            Role-separated portals covering scheduling, fee checkout, PDF prescriptions, direct chat, and revenue reporting.
+                        </p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="sh-portal-card">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="sh-stat-icon"><i class="bi bi-file-medical"></i></span>
-                                <h6 class="mb-0 fw-semibold">Doctor workspace</h6>
-                            </div>
-                            <p class="text-secondary mb-0" style="font-size: 0.875rem; line-height: 1.5;">
-                                Configure shift durations, auto-generate appointment slots, message patients, and issue PDF prescriptions.
-                            </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-900/10 dark:bg-white/[0.08] border border-zinc-900/10 dark:border-white/[0.08] rounded-2xl overflow-hidden">
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Specialist Directory</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Browse verified doctors by medical department, specialization, qualification, and consultation fee.</p>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="sh-portal-card">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="sh-stat-icon"><i class="bi bi-graph-up-arrow"></i></span>
-                                <h6 class="mb-0 fw-semibold">Clinic administration</h6>
-                            </div>
-                            <p class="text-secondary mb-0" style="font-size: 0.875rem; line-height: 1.5;">
-                                Approve practitioner accounts, organize departments and specializations, inspect audit trails, and track revenue.
-                            </p>
+
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Slot-Locked Scheduling</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Doctors publish shift blocks that split into fixed-duration slots with transaction-safe booking and rescheduling.</p>
+                        </div>
+
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                                <path d="M2 10h20" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Checkout &amp; Invoices</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Process consultation fees in ৳ with instant itemized invoices, printable receipts, and automatic expired-slot refunds.</p>
+                        </div>
+
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <path d="M14 2v6h6M9 13h6M9 17h4" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Digital PDF Prescriptions</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Doctors record symptoms, diagnosis, medicine dosages, and follow-up dates into downloadable PDF prescriptions.</p>
+                        </div>
+
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Doctor–Patient Chat</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Message physicians directly with image and PDF attachments, typing status, and active presence indicators.</p>
+                        </div>
+
+                        <div class="bg-[#f6f5f1] dark:bg-[#141415] p-6 space-y-3">
+                            <svg class="w-[18px] h-[18px] text-zinc-500 dark:text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M3 3v18h18" />
+                                <path d="M7 14l4-4 4 3 5-6" />
+                            </svg>
+                            <h3 class="text-[15px] font-medium text-zinc-900 dark:text-[#ededed]">Revenue &amp; Audit Logs</h3>
+                            <p class="text-[14px] text-zinc-600 dark:text-[#a1a1a6] leading-relaxed">Clinic administrators oversee practitioner verification, department revenue breakdowns, and system audit trails.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
-        {{-- Quiet Footer --}}
-        <footer class="sh-landing-footer">
-            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2" style="max-width: 1200px;">
-                <span>Smart Healthcare &middot; Patient scheduling, physician consultations, and clinic administration</span>
-                <span class="sh-mono" style="font-size: 0.75rem;">Patient &middot; Doctor &middot; Admin</span>
+        {{-- Footer --}}
+        <footer class="border-t border-zinc-900/10 dark:border-white/[0.08] bg-[#eeece6] dark:bg-[#0f0f10] py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-zinc-500 dark:text-[#85858b]">
+                <div>
+                    <span class="text-zinc-900 dark:text-[#ededed] font-medium">Smart Healthcare</span> &copy; {{ date('Y') }}
+                </div>
+                <div class="flex items-center gap-6">
+                    @auth
+                        <a href="{{ url('/dashboard') }}" class="hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150">Dashboard</a>
+                    @else
+                        <a href="{{ route('login') }}" class="hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150">Sign in</a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="hover:text-zinc-900 dark:hover:text-[#ededed] transition-colors duration-150">Register</a>
+                        @endif
+                    @endauth
+                </div>
             </div>
         </footer>
+
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/theme-toggle.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            var grid = document.getElementById('preview-slot-grid');
-            var readout = document.getElementById('preview-selected-time');
-            if (!grid || !readout) return;
+            var container = document.getElementById('preview-cadence-bars');
+            var readout = document.getElementById('preview-bar-readout');
+            if (!container || !readout) return;
 
-            grid.addEventListener('click', function (e) {
-                var btn = e.target.closest('.sh-slot-chip');
+            container.addEventListener('click', function (e) {
+                var btn = e.target.closest('.preview-bar-btn');
                 if (!btn) return;
-                grid.querySelectorAll('.sh-slot-chip').forEach(function (item) {
-                    item.classList.remove('is-selected');
+                container.querySelectorAll('.preview-bar-fill').forEach(function (el) {
+                    el.classList.remove('bg-[#0f766e]', 'dark:bg-[#14b8a6]');
+                    el.classList.add('bg-zinc-300', 'dark:bg-[#2a2a2e]');
                 });
-                btn.classList.add('is-selected');
-                readout.textContent = btn.getAttribute('data-slot');
+                var fill = btn.querySelector('.preview-bar-fill');
+                if (fill) {
+                    fill.classList.remove('bg-zinc-300', 'dark:bg-[#2a2a2e]');
+                    fill.classList.add('bg-[#0f766e]', 'dark:bg-[#14b8a6]');
+                }
+                readout.textContent = btn.getAttribute('data-day') + ' \u00B7 ' + btn.getAttribute('data-visits') + ' visits';
             });
         });
     </script>

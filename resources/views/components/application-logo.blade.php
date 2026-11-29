@@ -1,7 +1,6 @@
-<div {{ $attributes->merge(['class' => 'inline-flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100 no-underline']) }}>
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
-        <rect width="24" height="24" rx="6" fill="#0f766e" />
-        <path d="M12 6.5V17.5M6.5 12H17.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+<div {{ $attributes->merge(['class' => 'inline-flex items-center gap-2.5 text-[16px] font-medium tracking-[-0.015em] text-[#18181b] dark:text-[#ededed] no-underline']) }}>
+    <svg width="20" height="20" class="w-5 h-5 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
     </svg>
-    <span class="font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 text-base">Smart Healthcare</span>
+    <span>Smart Healthcare</span>
 </div>
