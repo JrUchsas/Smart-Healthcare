@@ -4,8 +4,7 @@ set -e
 PORT="${PORT:-80}"
 
 # Bind Nginx to the port provided by Render (defaults to 10000 on Render)
-sed -i "s/listen 80;/listen ${PORT};/g" /var/www/html/conf/nginx/nginx-site.conf
-sed -i "s/listen \[::\]:80;/listen [::]:${PORT};/g" /var/www/html/conf/nginx/nginx-site.conf
+sed -i -E "s/listen [0-9]+;/listen ${PORT};/g" /var/www/html/conf/nginx/nginx-site.conf
 
 # Default APP_URL to Render's injected external URL when not explicitly set
 if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_URL" ]; then

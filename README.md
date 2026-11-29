@@ -198,7 +198,7 @@ Executing the database seeder (`php artisan migrate:fresh --seed`) populates the
 
 ## ☁️ Deploying to Render (Docker + PostgreSQL / NeonDB)
 
-This repository is pre-configured for Render using [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile), [`conf/nginx/nginx-site.conf`](conf/nginx/nginx-site.conf), [`scripts/entrypoint.sh`](scripts/entrypoint.sh), and [`scripts/00-laravel-deploy.sh`](scripts/00-laravel-deploy.sh).
+This repository is pre-configured for Render using [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile), [`conf/nginx/nginx-site.conf`](conf/nginx/nginx-site.conf), [`conf/entrypoint.sh`](conf/entrypoint.sh), and [`scripts/00-laravel-deploy.sh`](scripts/00-laravel-deploy.sh).
 
 ### Option A: Deploy with Render Blueprint (Recommended)
 1. Push your latest commits to GitHub (`main` branch).

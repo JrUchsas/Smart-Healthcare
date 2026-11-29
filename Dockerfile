@@ -51,9 +51,10 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
 # Set correct permissions and ensure deployment/entrypoint scripts have LF endings and are executable
-RUN chown -R nginx:nginx /var/www/html/storage /var/www/html/bootstrap/cache \
+RUN cp /var/www/html/conf/entrypoint.sh /entrypoint.sh \
+    && chown -R nginx:nginx /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
-    && sed -i 's/\r$//' /var/www/html/scripts/*.sh \
-    && chmod +x /var/www/html/scripts/00-laravel-deploy.sh /var/www/html/scripts/entrypoint.sh
+    && sed -i 's/\r$//' /var/www/html/scripts/*.sh /entrypoint.sh \
+    && chmod +x /var/www/html/scripts/00-laravel-deploy.sh /entrypoint.sh
 
-CMD ["/var/www/html/scripts/entrypoint.sh"]
+CMD ["/entrypoint.sh"]
