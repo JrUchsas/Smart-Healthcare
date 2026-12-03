@@ -4,12 +4,18 @@
     <strong>A Modern, Multi-Role Hospital Platform, Practice Management & Real-Time Telehealth Portal built with Laravel 12</strong>
   </p>
   <p align="center">
+    <a href="https://smart-healthcare-2f27.onrender.com/" target="_blank">
+      <img src="https://img.shields.io/badge/Live%20Demo-Render-0f766e?style=flat-square&logo=render" alt="Live Demo">
+    </a>
     <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php" alt="PHP Version">
     <img src="https://img.shields.io/badge/Laravel-v12.x-FF2D20?style=flat-square&logo=laravel" alt="Laravel Version">
     <img src="https://img.shields.io/badge/Bootstrap-v5.3-7952B3?style=flat-square&logo=bootstrap" alt="Bootstrap 5">
     <img src="https://img.shields.io/badge/Currency-Bangladesh%20Taka%20(%E0%A6%B3)-success?style=flat-square" alt="Currency">
     <img src="https://img.shields.io/badge/Test%20Suite-83%20Passed-brightgreen?style=flat-square&logo=pest" alt="Pest Tests">
     <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License">
+  </p>
+  <p align="center">
+    🌐 <strong>Live Deployment:</strong> <a href="https://smart-healthcare-2f27.onrender.com/">https://smart-healthcare-2f27.onrender.com/</a>
   </p>
 </p>
 
@@ -26,7 +32,7 @@
 ### 1. 🔑 Multi-Role Authentication & Clinical Landing Page
 - Role-Based Access Control powered by `spatie/laravel-permission` with **Admin**, **Doctor**, and **Patient** roles.
 - Dedicated patient registration entryway (`/register/patient`) and doctor registration (`/register/doctor`) preventing unauthorized role elevation.
-- Asymmetric landing hero with a live consultation-booking and digital prescription preview, paired with unified daylight authentication layouts.
+- Interactive landing page mirroring the Patient, Doctor, and Admin portals, paired with split-screen authentication layouts and a persistent Dark/Light theme toggle.
 
 ### 2. 📊 Executive Dashboards
 - **Admin Dashboard**: Real-time stats (Total Doctors, Pending Approvals, Total Patients, Clickable Total Revenue card), Recent Appointments Monitor (left grid), and Doctor Approval Queue (right grid).
@@ -199,6 +205,8 @@ Executing the database seeder (`php artisan migrate:fresh --seed`) populates the
 
 ## ☁️ Deploying to Render (Docker + PostgreSQL / NeonDB)
 
+**Live Deployment:** [https://smart-healthcare-2f27.onrender.com/](https://smart-healthcare-2f27.onrender.com/)
+
 This repository is pre-configured for Render using [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile), [`conf/nginx/nginx-site.conf`](conf/nginx/nginx-site.conf), [`conf/entrypoint.sh`](conf/entrypoint.sh), and [`scripts/00-laravel-deploy.sh`](scripts/00-laravel-deploy.sh).
 
 ### Option A: Deploy with Render Blueprint (Recommended)
@@ -234,7 +242,7 @@ Run the test suite using Artisan:
 ```bash
 php artisan test --compact
 ```
-*(All 83 Pest tests passing cleanly with 219 assertions)*
+*(All 83 Pest tests passing cleanly with 223 assertions)*
 
 ---
 
